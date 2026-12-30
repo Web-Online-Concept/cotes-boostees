@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/router';
-import { Lock, TrendingUp, Users, LogOut } from 'lucide-react';
+import { Lock, TrendingUp, LogOut } from 'lucide-react';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import BottomBar from '../../components/BottomBar';
@@ -10,8 +10,7 @@ export default function AdminDashboard() {
   const [loading, setLoading] = useState(true);
   const [password, setPassword] = useState('');
   const [stats, setStats] = useState({
-    totalPronos: 0,
-    totalAbonnes: 0
+    totalPronos: 0
   });
   const router = useRouter();
 
@@ -40,13 +39,9 @@ export default function AdminDashboard() {
       const pronosRes = await fetch('/api/pronos');
       const pronosData = await pronosRes.json();
       
-      // Charger stats des abonnés
-      const abonnesRes = await fetch('/api/abonnes');
-      const abonnesData = await abonnesRes.json();
       
       setStats({
-        totalPronos: pronosData.length,
-        totalAbonnes: abonnesData.length
+        totalPronos: pronosData.length
       });
     } catch (error) {
       console.error('Erreur chargement stats:', error);
@@ -82,7 +77,7 @@ export default function AdminDashboard() {
     try {
       await fetch('/api/auth', { method: 'DELETE' });
       setIsAuthenticated(false);
-      setStats({ totalPronos: 0, totalAbonnes: 0 });
+      setStats({ totalPronos: 0 });
     } catch (error) {
       console.error('Erreur déconnexion:', error);
     }
@@ -191,20 +186,6 @@ export default function AdminDashboard() {
             </p>
           </div>
 
-          <div className="bg-white rounded-xl shadow-lg p-6 text-center">
-            <div className="inline-block p-4 bg-purple-100 rounded-full mb-4">
-              <Users className="w-8 h-8 text-purple-600" />
-            </div>
-            <h3 className="text-lg font-semibold text-gray-700 mb-2">
-              Abonnés
-            </h3>
-            <p className="text-4xl font-bold text-purple-600 mb-2">
-              {stats.totalAbonnes}
-            </p>
-            <p className="text-sm text-gray-500">
-              Abonnés inscrits
-            </p>
-          </div>
         </div>
 
         {/* Boutons de navigation */}
@@ -229,25 +210,6 @@ export default function AdminDashboard() {
             </p>
           </button>
 
-          <button
-            onClick={() => router.push('/admin/abonnes')}
-            className="bg-white rounded-xl shadow-lg p-8 hover:shadow-2xl transition-all duration-300 group"
-          >
-            <div className="flex items-center justify-between mb-4">
-              <div className="p-4 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl group-hover:scale-110 transition-transform">
-                <Users className="w-8 h-8 text-white" />
-              </div>
-              <span className="text-purple-600 group-hover:translate-x-2 transition-transform">
-                →
-              </span>
-            </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">
-              Gérer les Abonnés
-            </h2>
-            <p className="text-gray-600">
-              Consulter et gérer la liste des abonnés
-            </p>
-          </button>
         </div>
       </div>
       
