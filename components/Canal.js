@@ -1,5 +1,6 @@
 import { LIEN_CANAL } from '../lib/site';
 import { Apparait } from './Mouvement';
+import { Ecran } from './Ecrans';
 
 function Avion({ className }) {
   return <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true"><path d="M21.9 3.6 18.7 19c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1L18.200 5.400c.4-.4-.1-.6-.6-.2L6 12.500l-4.900-1.500c-1.100-.3-1.100-1.100.2-1.600L20.500 2c.9-.3 1.700.2 1.400 1.600Z" /></svg>;
@@ -8,6 +9,19 @@ function Avion({ className }) {
 export function BoutonCanal({ children = 'Rejoindre le canal gratuit', className = 'bouton-canal' }) {
   if (!LIEN_CANAL) return null;
   return <a href={LIEN_CANAL} target="_blank" rel="noopener noreferrer" className={className}><Avion className="w-5 h-5 shrink-0" />{children}</a>;
+}
+
+// Ecran entier d'invitation, sur l'accueil
+export function EcranCanal() {
+  if (!LIEN_CANAL) return null;
+  return (
+    <Ecran className="mt-24 py-16 overflow-hidden" contenu="lg:py-10" fond={<div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#2aabee] to-[#1257c9]" aria-hidden="true"><div className="trame absolute inset-0 opacity-60" /><Avion className="avion absolute -right-10 -bottom-20 w-72 lg:w-[46vw] lg:right-[2vw] lg:top-1/2 lg:-mt-[23vw] text-white/15" /></div>}>
+      <h2 className="titre text-6xl lg:text-[7.5rem]">Suis les cotes<br />boostées en direct</h2>
+      <p className="text-lg lg:text-2xl mt-7 max-w-2xl">Le canal Telegram est ouvert à tous&nbsp;: les cotes boostées y sont publiées dès qu'elles sortent. C'est totalement gratuit, sans inscription sur le site.</p>
+      <div className="mt-10"><BoutonCanal className="bouton !text-2xl !px-9 !py-5" /></div>
+      <p className="text-sm mt-8">Réservé aux plus de 18 ans. Jouer comporte des risques.</p>
+    </Ecran>
+  );
 }
 
 // Grand bandeau d'invitation

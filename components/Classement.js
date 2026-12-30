@@ -10,7 +10,7 @@ export default function Classement({ bookmakers }) {
         <Apparait as="li" key={b.nom} retard={(k % 3) * 0.1}>
           <div className="panneau carte overflow-hidden h-full">
             <div className="relative">
-              <Plaque nom={b.nom} className="h-36" />
+              <Plaque nom={b.nom} className="h-36 lg:h-28" />
               <span className="titre absolute left-0 top-0 bg-eclair text-nuit text-3xl px-4 py-2 pr-6" style={{ clipPath: 'polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%)' }}>{k + 1}<span className="text-lg normal-case">{k ? 'e' : 'er'}</span></span>
             </div>
             <div className="p-5">

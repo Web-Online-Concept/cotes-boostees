@@ -110,8 +110,17 @@
 
 /* Sur ordinateur, menu + hero occupent exactement la hauteur de l'ecran */
 @media (min-width: 1024px) {
-  .hero { height: calc(100vh - 81px); height: calc(100dvh - 81px); min-height: 460px; }
+  .ecran-hero { height: calc(100vh - 81px); height: calc(100dvh - 81px); min-height: 500px; display: flex; flex-direction: column; }
+  .hero { flex: 1; min-height: 0; }
   .hero-boutons > a { font-size: clamp(1rem, min(1.25vw, 2.6vh), 1.7rem); padding: clamp(.7rem, 1.7vh, 1.3rem) clamp(.9rem, 1.45vw, 2.2rem); white-space: nowrap; }
 }
 @media (max-width: 1799px) { .mur-colonne:nth-child(n + 4) { display: none; } }
 @media (max-width: 2399px) { .mur-colonne:nth-child(5) { display: none; } }
+
+/* Accueil sur ordinateur : un bloc par ecran (classe posee par components/Ecrans.js) */
+html { scroll-padding-top: 81px; }
+html.par-ecrans { scroll-snap-type: y mandatory; }
+html.par-ecrans .ecran { scroll-snap-align: start; }
+html.par-ecrans .ecran:not(.ecran-hero) { height: calc(100vh - 81px); height: calc(100dvh - 81px); margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; }
+html.par-ecrans .ecran-c { max-width: none; margin: 0; padding-inline: 0; flex: none; }
+html.par-ecrans footer { margin-top: 0; scroll-snap-align: end; }

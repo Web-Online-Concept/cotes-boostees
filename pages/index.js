@@ -7,7 +7,8 @@ import Bandeau from '../components/Bandeau';
 import Bookmaker from '../components/Bookmaker';
 import Classement from '../components/Classement';
 import Derniers from '../components/Derniers';
-import BandeauCanal from '../components/Canal';
+import { EcranCanal } from '../components/Canal';
+import Defilement, { Ecran } from '../components/Ecrans';
 import SceneCanal from '../components/SceneCanal';
 import { BarresMois, Courbe } from '../components/Graphiques';
 import { Apparait, Compteur } from '../components/Mouvement';
@@ -57,12 +58,12 @@ export default function Accueil() {
   return (
     <Layout page="home" chemin="/" titre="Cotes-Boostées.com | Résultats des cotes boostées, gains et pertes"
       description="Suivi public des cotes boostées jouées par notre canal : résultats, gains et pertes avec 10 € par pari sauf exception, statistiques par mois et par bookmaker.">
-      <Hero b={b} annee={affichee || ''} />
-      <Bandeau paris={paris} />
+      <Defilement cle={`${affichee}-${paris.length}-${b.total}`} />
+      <div className="ecran ecran-hero"><Hero b={b} annee={affichee || ''} /><Bandeau paris={paris} /></div>
 
       {b.total > 0 && (
         <>
-          <section className="max-w-7xl mx-auto px-4 pt-24">
+          <Ecran className="pt-24">
             <Titre lien="Toutes les statistiques" href={stats}>Le score {affichee}</Titre>
             <div className="grid grid-cols-[minmax(0,1fr)] lg:grid-cols-3 gap-5">
               <div className="panneau min-w-0 lg:col-span-2 p-4 sm:p-7">
@@ -79,22 +80,14 @@ export default function Accueil() {
                   <div><dt className="text-doux text-sm">Total misé</dt><dd className="titre text-3xl mt-1"><Compteur valeur={b.mises} format={n => `${Math.round(n).toLocaleString('fr-FR')} €`} /></dd></div>
                 </dl>
               </div>
-              {b.mois.length > 1 && <div className="panneau min-w-0 lg:col-span-3 p-5 sm:p-7"><p className="titre text-3xl">Mois par mois</p><BarresMois mois={b.mois} /></div>}
             </div>
-          </section>
+          </Ecran>
 
-          <BandeauCanal />
-
-          <section className="max-w-7xl mx-auto px-4 pt-24">
-            <Titre>Le classement des bookmakers</Titre>
-            <Classement bookmakers={b.bookmakers} />
-          </section>
+          <EcranCanal />
 
           {r && (
-            <section className="relative mt-28 py-16 lg:py-20 overflow-hidden isolate">
-              <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#1a34ff] to-[#e6002e]" style={{ clipPath: 'polygon(0 6%,100% 0,100% 94%,0 100%)' }} aria-hidden="true"><div className="trame absolute inset-0 opacity-50" /></div>
-              <div className="max-w-7xl mx-auto px-4">
-                <h2 className="titre text-5xl lg:text-7xl mb-10">Les records {affichee}</h2>
+            <Ecran className="mt-24 py-16" fond={<div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#1a34ff] to-[#e6002e]" aria-hidden="true"><div className="trame absolute inset-0 opacity-50" /></div>}>
+              <h2 className="titre text-5xl lg:text-7xl mb-9">Les records {affichee}</h2>
                 <div className="grid md:grid-cols-3 gap-8 md:gap-5">
                   {[
                     [Zap, 'Plus gros gain', <Compteur key="a" valeur={gainNet(r.top)} format={euros} />, <span key="d" className="inline-flex flex-wrap items-center gap-x-3 gap-y-2"><Bookmaker nom={r.top.bookmaker} /> cote {cote(r.top.cote)}</span>],
@@ -107,18 +100,24 @@ export default function Accueil() {
                     </Apparait>
                   ))}
                 </div>
-              </div>
-            </section>
+              {b.mois.length > 1 && <div className="panneau mt-10 min-w-0 p-5 sm:p-7"><p className="titre text-3xl">Mois par mois</p><BarresMois mois={b.mois} /></div>}
+            </Ecran>
           )}
 
-          <section className="max-w-7xl mx-auto px-4 pt-20">
+          <Ecran className="pt-24">
+            <Titre>Le classement des bookmakers</Titre>
+            <Classement bookmakers={b.bookmakers} />
+          </Ecran>
+
+
+          <Ecran className="pt-24">
             <Titre lien="Tous les résultats" href={repli ? '/historiques' : '/resultats'}>Derniers résultats</Titre>
             <Derniers paris={paris} />
-          </section>
+          </Ecran>
         </>
       )}
 
-      <section className="max-w-7xl mx-auto px-4 pt-28 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <Ecran className="pt-28" contenu="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         <div>
           <h2 className="titre text-5xl lg:text-7xl">C'est quoi, une cote boostée&nbsp;?</h2>
           <p className="text-lg text-doux mt-5">Une promotion&nbsp;: le bookmaker augmente la cote d'un pari précis, pendant un temps court et avec une mise limitée. À mise égale, un pari gagné rapporte plus.</p>
@@ -138,12 +137,12 @@ export default function Accueil() {
           <img src="/images/cb_accueil_01.png" alt="" loading="lazy" className="absolute w-52 lg:w-64 rounded-xl -rotate-[9deg] left-0 bottom-0 opacity-60" />
           <img src="/images/cb_accueil_03.png" alt="Exemple de cote boostée sur Chelsea - Arsenal, passée de 1,78 à 2,40" width="300" height="250" loading="lazy" className="relative flotte w-[300px] rounded-xl border-2 border-eclair shadow-2xl" />
         </div>
-      </section>
+      </Ecran>
 
-      <section className="max-w-7xl mx-auto px-4 pt-28">
+      <Ecran className="pt-28">
         <Titre>Du canal au compteur</Titre>
         <SceneCanal />
-      </section>
+      </Ecran>
     </Layout>
   );
 }

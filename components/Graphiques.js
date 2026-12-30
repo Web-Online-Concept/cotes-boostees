@@ -37,7 +37,8 @@ export function Courbe({ points }) {
   const d = serie.map((p, k) => `${k ? 'L' : 'M'}${x(k).toFixed(1)},${y(p.solde).toFixed(1)}`).join('');
   const viser = (e) => {
     const r = e.currentTarget.getBoundingClientRect();
-    const k = Math.round(((e.clientX - r.left - G) / (L - G - D)) * (serie.length - 1));
+    const px = ((e.clientX - r.left) / r.width) * L;
+    const k = Math.round(((px - G) / (L - G - D)) * (serie.length - 1));
     setI(Math.min(Math.max(k, 1), serie.length - 1));
   };
   const clavier = (e) => {
@@ -90,7 +91,7 @@ export function BarresMois({ mois }) {
       <div className="overflow-x-auto pb-2">
         <ul className="flex gap-2 sm:gap-3" style={{ minWidth: mois.length * 58 }}>
           {mois.map((m, k) => (
-            <li key={m.nom} className="flex-1 max-w-28 text-center group" title={`${m.gagnes} gagnés, ${m.perdus} perdus, ${m.rembourses} remboursés`}>
+            <li key={m.nom} className="flex-1 max-w-28 lg:max-w-none text-center group" title={`${m.gagnes} gagnés, ${m.perdus} perdus, ${m.rembourses} remboursés`}>
               <div className="relative h-56 my-7">
                 <div className="absolute inset-x-[-6px] h-px bg-[#7f8bc9]" style={{ top: `${haut}%` }} />
                 <div className="absolute inset-x-1 mx-auto max-w-10" style={m.net >= 0 ? { bottom: `${100 - haut}%`, height: `${(m.net / etendue) * 100}%` } : { top: `${haut}%`, height: `${(-m.net / etendue) * 100}%` }}>
