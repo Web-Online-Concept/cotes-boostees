@@ -8,7 +8,7 @@ const aujourdhui = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Pa
 function Fiche({ pari, fini, annuler }) {
   const [f, setF] = useState({
     date: pari?.date || aujourdhui(), bookmaker: pari?.bookmaker || '', match: pari?.match || '', pari: pari?.pari || '',
-    cote_base: pari?.cote_base || '', cote: pari?.cote || '', statut: pari?.statut || 'En Attente',
+    cote_base: pari?.cote_base || '', cote: pari?.cote || '', mise: pari?.mise ? String(Number(pari.mise)) : '10', statut: pari?.statut || 'En Attente',
   });
   const [occupe, setOccupe] = useState(false);
   const [erreur, setErreur] = useState('');
@@ -32,7 +32,8 @@ function Fiche({ pari, fini, annuler }) {
         <Champ label="Cote de départ" id={id('cote_base')}><input inputMode="decimal" placeholder="1,80" {...c('cote_base')} /></Champ>
         <Champ label="Cote boostée" id={id('cote')}><input inputMode="decimal" required placeholder="2,50" {...c('cote')} /></Champ>
         <Champ label="Match" id={id('match')} className="col-span-2"><input {...c('match')} /></Champ>
-        <Champ label="Résultat" id={id('statut')} className="col-span-2"><select {...c('statut')}>{Object.entries(LIBELLES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></Champ>
+        <Champ label="Mise (€)" id={id('mise')}><input inputMode="decimal" required {...c('mise')} /></Champ>
+        <Champ label="Résultat" id={id('statut')}><select {...c('statut')}>{Object.entries(LIBELLES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></Champ>
         <Champ label="Pari" id={id('pari')} className="col-span-2 lg:col-span-4"><input {...c('pari')} /></Champ>
         {erreur && <p role="alert" className="col-span-full text-perte">{erreur}</p>}
         <div className="col-span-full flex flex-wrap gap-3">

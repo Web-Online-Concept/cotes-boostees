@@ -54,7 +54,7 @@ export default function Hero({ b, annee }) {
           <h1 className="titre text-[clamp(3.8rem,8vw,7.4rem)] [text-shadow:0_4px_0_rgba(10,15,46,.45)]">
             <span className="block">Ils boostent.</span><span className="block text-eclair">On compte.</span>
           </h1>
-          <p className="text-xl lg:text-2xl max-w-md mt-6">Chaque cote boostée jouée par le canal, 10&nbsp;€ à chaque fois, avec les gains et les pertes au grand jour.</p>
+          <p className="text-xl lg:text-2xl max-w-md mt-6">Chaque cote boostée jouée par le canal, 10&nbsp;€ par pari, avec les gains et les pertes au grand jour.</p>
           <dl className="mt-8 grid grid-cols-[auto_auto_auto] gap-x-6 lg:gap-x-8 w-fit min-h-[68px]">
             {b.total > 0 && [
               [`Gain net ${annee}`, <Compteur key="n" valeur={b.net} format={n => euros(Math.round(n)).replace(/,00/, '')} />],

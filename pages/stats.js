@@ -11,8 +11,8 @@ export default function Page() {
   const { paris, charge, erreur } = useSaison(annee, { direct: true });
   const vide = !paris.some(p => p.statut !== 'En Attente');
   return (
-    <Layout page="stats" chemin="/stats" titre="Statistiques des cotes boostées | Cotes-Boostées.com" description="Le bilan de la saison en cours, calculé sur une mise fixe de 10 €.">
-      <EnTete titre={<>Statistiques <span className="text-eclair">{annee}</span></>}>Le bilan de la saison en cours, calculé sur une mise fixe de 10 €.</EnTete>
+    <Layout page="stats" chemin="/stats" titre="Statistiques des cotes boostées | Cotes-Boostées.com" description="Le bilan de la saison en cours, calculé avec 10 € par pari sauf exception.">
+      <EnTete titre={<>Statistiques <span className="text-eclair">{annee}</span></>}>Le bilan de la saison en cours, calculé avec 10 € par pari sauf exception.</EnTete>
       {!charge ? <Attente /> : (
         <div className="max-w-7xl mx-auto px-4">
           {erreur ? <Erreur /> : vide ? <SaisonVide annee={annee} /> : <Bilan paris={paris} />}

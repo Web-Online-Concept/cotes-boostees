@@ -8,7 +8,7 @@ export function Score({ b }) {
   return (
     <div className="grid lg:grid-cols-[1.25fr_2fr] gap-px bg-trait border border-trait rounded-md overflow-hidden">
       <div className="bg-panneau p-6 lg:p-8">
-        <p className="text-doux">Gain net, mise fixe de 10 €</p>
+        <p className="text-doux">Gain net, 10 € par pari sauf exception</p>
         <p className={`titre text-6xl lg:text-7xl mt-2 ${b.net < 0 ? 'text-perte' : 'text-gain'}`}><Compteur valeur={b.net} format={euros} /></p>
       </div>
       <dl className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-trait">

@@ -22,7 +22,7 @@ export default function Derniers({ paris }) {
             </div>
             <div className="p-4 pl-0 text-right flex flex-col justify-between">
               <p className="titre text-4xl text-eclair">{p.coteBase && <s className="block text-lg text-doux">{cote(p.coteBase)}</s>}{cote(p.cote)}</p>
-              <p className="font-semibold chiffres whitespace-nowrap">{p.statut === 'En Attente' ? 'Mise 10 €' : euros(gainNet(p))}</p>
+              <p className="font-semibold chiffres whitespace-nowrap">{p.statut === 'En Attente' ? `Mise ${p.mise.toLocaleString('fr-FR')} €` : euros(gainNet(p))}{p.statut !== 'En Attente' && p.mise !== 10 && <span className="block text-sm text-doux font-normal">mise {p.mise.toLocaleString('fr-FR')} €</span>}</p>
             </div>
           </div>
         </Apparait>

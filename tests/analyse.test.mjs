@@ -18,6 +18,17 @@ test('pas de faux résultat', () => {
   assert.equal(trouverResultat('✅ belle value ce soir').statut, null);
   assert.deepEqual(trouverResultat('✅\n❌'), { statut: null, conflit: true });
 });
+test('mise différente de 10 €', () => {
+  const m = (caption) => { const { mise, statut } = analyserMessage({ caption }); return [mise, statut]; };
+  assert.deepEqual(m('PMU\nMise 15€\n✅'), [15, 'Gagne']);
+  assert.deepEqual(m('PMU 15€ ✅'), [15, 'Gagne']);
+  assert.deepEqual(m('PMU mise : 7,50 € ❌'), [7.5, 'Perdu']);
+  assert.deepEqual(m('mise 20 ✅'), [20, 'Gagne']);
+  assert.deepEqual(m('15 €'), [15, null]);
+  assert.deepEqual(m('Unibet\nMise max 20€\n✅'), [null, 'Gagne']);
+  assert.deepEqual(m('Betclic\n✅'), [null, 'Gagne']);
+  assert.deepEqual(m('Newcastle 3 buts'), [null, null]);
+});
 test('date de Paris', () => assert.equal(dateParis(Date.UTC(2026, 11, 31, 23, 30) / 1000), '2027-01-01'));
 test('gains sur 10 €', () => {
   const p = (statut, cote, date = '2027-01-02') => ({ statut, cote, mise: 10, date, numero: 'CB 001', bookmaker: 'Betclic' });

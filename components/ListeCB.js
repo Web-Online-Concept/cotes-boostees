@@ -13,6 +13,8 @@ function Cote({ p }) {
   return <span className="chiffres whitespace-nowrap">{p.coteBase && <s className="text-doux mr-2">{cote(p.coteBase)}</s>}<b className="text-eclair font-titre text-xl">{cote(p.cote)}</b></span>;
 }
 
+const Mise = ({ p }) => (p.mise === 10 ? null : <span className="block text-sm font-normal text-doux">mise {p.mise.toLocaleString('fr-FR')} €</span>);
+
 export default function ListeCB({ paris }) {
   const [f, setF] = useState(VIDE);
   const [page, setPage] = useState(1);
@@ -74,7 +76,7 @@ export default function ListeCB({ paris }) {
                 {detail && <td className="px-4 py-3 max-w-md"><span className="block font-semibold">{p.match}</span><span className="block text-doux text-sm">{p.pari}</span></td>}
                 <td className="px-4 py-3 text-right"><Cote p={p} /></td>
                 <td className="px-4 py-3"><Statut statut={p.statut} /></td>
-                <td className={`px-4 py-3 text-right font-semibold chiffres whitespace-nowrap ${couleur(gainNet(p))}`}>{gainTexte(p)}</td>
+                <td className={`px-4 py-3 text-right font-semibold chiffres whitespace-nowrap ${couleur(gainNet(p))}`}>{gainTexte(p)}<Mise p={p} /></td>
               </tr>))}
             </tbody>
           </table>
@@ -89,7 +91,7 @@ export default function ListeCB({ paris }) {
               <Statut statut={p.statut} />
             </div>
             {(p.match || p.pari) && <div className="mt-3"><p className="font-semibold">{p.match}</p><p className="text-doux text-sm">{p.pari}</p></div>}
-            <div className="flex justify-between items-end mt-3 pt-3 border-t border-trait"><Cote p={p} /><span className={`font-semibold text-lg chiffres ${couleur(gainNet(p))}`}>{gainTexte(p)}</span></div>
+            <div className="flex justify-between items-end mt-3 pt-3 border-t border-trait"><Cote p={p} /><span className={`font-semibold text-lg chiffres ${couleur(gainNet(p))}`}>{gainTexte(p)}<Mise p={p} /></span></div>
           </li>
         ))}
       </ul>

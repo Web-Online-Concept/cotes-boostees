@@ -55,7 +55,7 @@ export default function Accueil() {
 
   return (
     <Layout page="home" chemin="/" titre="Cotes-Boostées.com | Résultats des cotes boostées, gains et pertes"
-      description="Suivi public des cotes boostées jouées par notre canal : résultats, gains et pertes sur une mise fixe de 10 €, statistiques par mois et par bookmaker.">
+      description="Suivi public des cotes boostées jouées par notre canal : résultats, gains et pertes avec 10 € par pari sauf exception, statistiques par mois et par bookmaker.">
       <Hero b={b} annee={affichee || ''} />
       <Bandeau paris={paris} />
 
