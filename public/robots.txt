@@ -6,8 +6,7 @@ Allow: /
 # Pages importantes
 Allow: /stats
 Allow: /resultats
-Allow: /abonnement
-Allow: /cgv
+Allow: /historiques
 Allow: /mentions-legales
 Allow: /politique-confidentialite
 

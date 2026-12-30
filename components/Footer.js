@@ -2,70 +2,23 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-700 shadow-2xl mt-12">
-      <div className="max-w-7xl mx-auto px-4 py-6">
-        
-        {/* VERSION MOBILE */}
-        <div className="lg:hidden text-center space-y-4">
-          <p className="text-white text-sm font-semibold">&copy; 2026 Cotes-Boostées.com - Tous droits réservés</p>
-          <p className="text-white/80 text-sm">Gagnez avec les meilleures CB ARJEL</p>
-          
-          {/* Bouton Nous Contacter */}
-          <div className="flex justify-center">
-            <Link href="/contact">
-              <button className="bg-white text-indigo-700 px-6 py-2 rounded-lg font-semibold text-sm hover:bg-gray-100 transition shadow-lg">
-                Nous Contacter
-              </button>
-            </Link>
-          </div>
-
-          {/* Liens légaux */}
-          <div className="flex items-center justify-center gap-2 text-xs text-white/60 flex-wrap">
-            <Link href="/cgv" className="hover:text-white transition">
-              CGV
-            </Link>
-            <span>•</span>
-            <Link href="/mentions-legales" className="hover:text-white transition">
-              Mentions légales
-            </Link>
-            <span>•</span>
-            <Link href="/politique-confidentialite" className="hover:text-white transition">
-              Confidentialité
-            </Link>
-            <span>•</span>
-            <Link href="/admin" className="hover:text-white transition">
-              Admin
-            </Link>
-          </div>
+    <footer className="border-t border-trait bg-nuit mt-20">
+      <div className="max-w-7xl mx-auto px-4 py-10 flex flex-col lg:flex-row gap-8 lg:items-end justify-between">
+        <div className="max-w-2xl space-y-3 text-sm text-doux">
+          <p className="titre text-2xl text-clair">Cotes-Boostées<span className="text-eclair">.com</span></p>
+          <p>
+            <strong className="text-clair">Jeux interdits aux moins de 18 ans.</strong> Jouer comporte des risques : endettement, isolement, dépendance.
+            Pour être aidé : <a className="text-clair underline hover:text-eclair" href="https://www.joueurs-info-service.fr" target="_blank" rel="noopener noreferrer">joueurs-info-service.fr</a> ou 09 74 75 13 13 (appel non surtaxé).
+          </p>
+          <p>Les résultats passés ne préjugent pas des résultats futurs. Ce site n'est affilié à aucun bookmaker.</p>
         </div>
-
-        {/* VERSION DESKTOP (INCHANGÉE) */}
-        <div className="hidden lg:block text-center space-y-3">
-          <p className="text-white text-sm font-semibold">&copy; 2026 Cotes-Boostées.com - Tous droits réservés</p>
-          <p className="text-white/80 text-sm">Gagnez avec les meilleures CB ARJEL</p>
-          
-          {/* Liens légaux */}
-          <div className="flex items-center justify-center gap-4 text-xs text-white/60">
-            <Link href="/contact" className="hover:text-yellow-300 transition">
-              Nous contacter
-            </Link>
-            <span>•</span>
-            <Link href="/cgv" className="hover:text-white transition">
-              CGV
-            </Link>
-            <span>•</span>
-            <Link href="/mentions-legales" className="hover:text-white transition">
-              Mentions légales
-            </Link>
-            <span>•</span>
-            <Link href="/politique-confidentialite" className="hover:text-white transition">
-              Confidentialité
-            </Link>
-            <span>•</span>
-            <Link href="/admin" className="hover:text-white transition">
-              Admin
-            </Link>
+        <div className="text-sm text-doux space-y-3 lg:text-right">
+          <div className="flex flex-wrap lg:justify-end gap-x-5 gap-y-2">
+            {[['Mentions légales', '/mentions-legales'], ['Confidentialité', '/politique-confidentialite'], ['Admin', '/admin']].map(([n, h]) => (
+              <Link key={h} href={h} className="hover:text-eclair transition-colors">{n}</Link>
+            ))}
           </div>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} Cotes-Boostées.com</p>
         </div>
       </div>
     </footer>

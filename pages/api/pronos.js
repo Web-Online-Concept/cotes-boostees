@@ -1,10 +1,6 @@
+import { estAdmin } from '../../lib/auth';
 import { getPronos, createProno, updateProno, deleteProno, cbNumberExists } from '../../lib/db';
 
-// Middleware pour vérifier l'authentification
-function isAuthenticated(req) {
-  const { admin_token } = req.cookies || {};
-  return !!admin_token;
-}
 
 export default async function handler(req, res) {
   
@@ -20,7 +16,7 @@ export default async function handler(req, res) {
   
   // POST - Créer un prono (authentification requise)
   if (req.method === 'POST') {
-    if (!isAuthenticated(req)) {
+    if (!estAdmin(req)) {
       return res.status(401).json({ message: 'Non autorisé' });
     }
     
@@ -48,7 +44,7 @@ export default async function handler(req, res) {
   
   // PUT - Mettre à jour un prono (authentification requise)
   if (req.method === 'PUT') {
-    if (!isAuthenticated(req)) {
+    if (!estAdmin(req)) {
       return res.status(401).json({ message: 'Non autorisé' });
     }
     
@@ -75,7 +71,7 @@ export default async function handler(req, res) {
   
   // DELETE - Supprimer un prono (authentification requise)
   if (req.method === 'DELETE') {
-    if (!isAuthenticated(req)) {
+    if (!estAdmin(req)) {
       return res.status(401).json({ message: 'Non autorisé' });
     }
     

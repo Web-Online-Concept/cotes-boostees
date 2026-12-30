@@ -1,6 +1,6 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+module.exports = {
   reactStrictMode: true,
+  async redirects() {
+    return ['/abonnement', '/retour-paiement', '/cgv', '/contact', '/contact-confirmation', '/admin/abonnes'].map(source => ({ source, destination: '/', permanent: false }));
+  },
 }
-
-module.exports = nextConfig

@@ -1,0 +1,44 @@
+import Head from 'next/head';
+import Header from './Header';
+import Footer from './Footer';
+import BottomBar from './BottomBar';
+
+export default function Layout({ page, titre, description, chemin, prive, children }) {
+  const url = `https://www.cotes-boostees.com${chemin || ''}`;
+  return (
+    <>
+      <Head>
+        <title>{titre}</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        {description && <meta name="description" content={description} />}
+        {prive ? <meta name="robots" content="noindex" /> : (
+          <>
+            <link rel="canonical" href={url} />
+            <meta property="og:title" content={titre} />
+            {description && <meta property="og:description" content={description} />}
+            <meta property="og:type" content="website" />
+            <meta property="og:url" content={url} />
+            <meta property="og:image" content="https://www.cotes-boostees.com/images/og-image.png" />
+            <meta name="twitter:card" content="summary_large_image" />
+          </>
+        )}
+      </Head>
+      <div className="faisceaux" aria-hidden="true"><i /><i /><i /></div>
+      <div className="min-h-screen flex flex-col pb-20 lg:pb-0">
+        <Header currentPage={page} />
+        <main className="flex-1">{children}</main>
+        <Footer />
+        <BottomBar currentPage={page} />
+      </div>
+    </>
+  );
+}
+
+export function EnTete({ titre, children }) {
+  return (
+    <div className="max-w-7xl mx-auto px-4 pt-12 lg:pt-16 pb-8 monte">
+      <h1 className="titre text-6xl lg:text-8xl">{titre}</h1>
+      {children && <div className="text-lg text-doux max-w-2xl mt-4">{children}</div>}
+    </div>
+  );
+}

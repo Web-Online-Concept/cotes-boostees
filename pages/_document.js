@@ -15,7 +15,7 @@ export default function Document() {
         <meta name="author" content="Cotes-Boostées.com" />
         
         {/* Theme Color */}
-        <meta name="theme-color" content="#4F46E5" />
+        <meta name="theme-color" content="#0a0f2e" />
       </Head>
       <body>
         <Main />
