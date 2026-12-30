@@ -26,7 +26,7 @@ export default function Layout({ page, titre, description, chemin, prive, childr
       <div className="faisceaux" aria-hidden="true"><i /><i /><i /></div>
       <div className="min-h-screen flex flex-col pb-20 lg:pb-0">
         <Header currentPage={page} />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 overflow-x-clip">{children}</main>
         <Footer />
         <BottomBar currentPage={page} />
       </div>
