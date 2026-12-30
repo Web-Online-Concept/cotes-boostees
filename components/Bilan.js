@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { bilan, euros, pourcent } from '../lib/calculs';
 import { BarresMois, Courbe, TableauBilan, moisComplet } from './Graphiques';
+import Bookmaker from './Bookmaker';
 import { Apparait, Compteur } from './Mouvement';
 
 export function Score({ b }) {
@@ -47,7 +48,7 @@ export default function Bilan({ paris }) {
       </section>
       <Apparait as="section">
         <h2 className="titre text-4xl mb-5">Par bookmaker</h2>
-        <div className="panneau p-4 sm:p-6"><TableauBilan lignes={b.bookmakers} premier="Bookmaker" /></div>
+        <div className="panneau p-4 sm:p-6"><TableauBilan lignes={b.bookmakers} premier="Bookmaker" nom={l => <Bookmaker nom={l.nom} />} /></div>
       </Apparait>
     </div>
   );

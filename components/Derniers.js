@@ -1,0 +1,32 @@
+import { cote, euros, gainNet, jour } from '../lib/calculs';
+import { Plaque } from './Bookmaker';
+import Statut from './Statut';
+import { Apparait } from './Mouvement';
+
+const BORD = { Gagne: 'border-l-gain', Perdu: 'border-l-perte', Rembourse: 'border-l-neutre', 'En Attente': 'border-l-eclair' };
+
+export default function Derniers({ paris }) {
+  return (
+    <ul className="grid md:grid-cols-2 gap-4">
+      {paris.slice(-8).reverse().map((p, k) => (
+        <Apparait as="li" key={p.id} retard={(k % 2) * 0.1}>
+          <div className={`panneau border-l-4 ${BORD[p.statut] || ''} flex items-stretch overflow-hidden h-full`}>
+            <Plaque nom={p.bookmaker} className="w-24 sm:w-32 shrink-0 min-h-28" />
+            <div className="flex-1 min-w-0 p-4 flex flex-col justify-between gap-2">
+              <div>
+                <p className="text-doux text-sm">{p.numero} · {jour(p.date)}</p>
+                <p className="font-semibold mt-0.5">{p.match || p.bookmaker}</p>
+                {p.pari && <p className="text-doux text-sm line-clamp-2">{p.pari}</p>}
+              </div>
+              <div><Statut statut={p.statut} /></div>
+            </div>
+            <div className="p-4 pl-0 text-right flex flex-col justify-between">
+              <p className="titre text-4xl text-eclair">{p.coteBase && <s className="block text-lg text-doux">{cote(p.coteBase)}</s>}{cote(p.cote)}</p>
+              <p className="font-semibold chiffres whitespace-nowrap">{p.statut === 'En Attente' ? 'Mise 10 €' : euros(gainNet(p))}</p>
+            </div>
+          </div>
+        </Apparait>
+      ))}
+    </ul>
+  );
+}

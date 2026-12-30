@@ -1,3 +1,4 @@
+import Bookmaker from './Bookmaker';
 import { cote, euros, gainNet } from '../lib/calculs';
 
 export default function Bandeau({ paris }) {
@@ -9,7 +10,7 @@ export default function Bandeau({ paris }) {
       {derniers.map(p => (
         <li key={p.id} className="flex items-center gap-3 px-6 border-r border-trait whitespace-nowrap font-titre text-lg">
           <span className="text-doux">{p.numero}</span>
-          <span className="font-semibold">{p.bookmaker}</span>
+          <span className="font-semibold"><Bookmaker nom={p.bookmaker} /></span>
           <span className="text-eclair chiffres">{cote(p.cote)}</span>
           <span className={`chiffres ${couleur[p.statut] || 'text-doux'}`}>{p.statut === 'En Attente' ? 'En cours' : euros(gainNet(p))}</span>
         </li>

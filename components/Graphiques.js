@@ -20,7 +20,8 @@ function graduations(min, max) {
   const brut = (max - min || 10) / 4;
   const p = 10 ** Math.floor(Math.log10(brut));
   const pas = [1, 2, 5, 10].map(k => k * p).find(k => k >= brut);
-  const debut = Math.floor(min / pas) * pas, liste = [];
+  // un leger passage sous zero ne merite pas une graduation entiere
+  const debut = min < 0 && -min < pas * 0.12 ? 0 : Math.floor(min / pas) * pas, liste = [];
   for (let v = debut; v < max + pas; v += pas) liste.push(Math.round(v * 100) / 100);
   return liste;
 }

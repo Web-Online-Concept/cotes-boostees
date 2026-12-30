@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { LIBELLES, cote, euros, gainNet, jour, ordre } from '../lib/calculs';
 import Statut from './Statut';
+import Bookmaker from './Bookmaker';
 
 const PAR_PAGE = 20;
 const VIDE = { q: '', book: '', statut: '', du: '', au: '' };
@@ -69,7 +70,7 @@ export default function ListeCB({ paris }) {
               <tr key={p.id} className="border-b border-trait/60 last:border-0 hover:bg-releve transition-colors">
                 <td className="px-4 py-3 font-semibold whitespace-nowrap">{p.numero}</td>
                 <td className="px-4 py-3 text-doux chiffres whitespace-nowrap">{jour(p.date)}</td>
-                <td className="px-4 py-3">{p.bookmaker}</td>
+                <td className="px-4 py-3"><Bookmaker nom={p.bookmaker} /></td>
                 {detail && <td className="px-4 py-3 max-w-md"><span className="block font-semibold">{p.match}</span><span className="block text-doux text-sm">{p.pari}</span></td>}
                 <td className="px-4 py-3 text-right"><Cote p={p} /></td>
                 <td className="px-4 py-3"><Statut statut={p.statut} /></td>
@@ -84,7 +85,7 @@ export default function ListeCB({ paris }) {
         {vue.map(p => (
           <li key={p.id} className="panneau p-4">
             <div className="flex justify-between items-start gap-3">
-              <div><p className="font-semibold">{p.bookmaker}</p><p className="text-sm text-doux">{p.numero} · {jour(p.date)}</p></div>
+              <div><p className="font-semibold"><Bookmaker nom={p.bookmaker} /></p><p className="text-sm text-doux mt-1.5">{p.numero} · {jour(p.date)}</p></div>
               <Statut statut={p.statut} />
             </div>
             {(p.match || p.pari) && <div className="mt-3"><p className="font-semibold">{p.match}</p><p className="text-doux text-sm">{p.pari}</p></div>}
