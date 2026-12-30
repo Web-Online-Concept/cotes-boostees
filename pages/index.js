@@ -7,6 +7,7 @@ import Bandeau from '../components/Bandeau';
 import Bookmaker from '../components/Bookmaker';
 import Classement from '../components/Classement';
 import Derniers from '../components/Derniers';
+import BandeauCanal from '../components/Canal';
 import SceneCanal from '../components/SceneCanal';
 import { BarresMois, Courbe } from '../components/Graphiques';
 import { Apparait, Compteur } from '../components/Mouvement';
@@ -81,6 +82,8 @@ export default function Accueil() {
               {b.mois.length > 1 && <div className="panneau min-w-0 lg:col-span-3 p-5 sm:p-7"><p className="titre text-3xl">Mois par mois</p><BarresMois mois={b.mois} /></div>}
             </div>
           </section>
+
+          <BandeauCanal />
 
           <section className="max-w-7xl mx-auto px-4 pt-24">
             <Titre>Le classement des bookmakers</Titre>

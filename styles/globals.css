@@ -23,6 +23,7 @@
   .bouton { @apply inline-flex items-center justify-center gap-2 font-titre font-bold italic uppercase text-lg leading-none px-6 py-3.5 bg-eclair text-nuit transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); position: relative; overflow: hidden; }
   .bouton::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.75) 50%, transparent 60%); transform: translateX(-110%); }
   .bouton:hover::after { transform: translateX(110%); transition: transform .6s; }
+  .bouton-canal { @apply inline-flex items-center justify-center gap-2.5 font-titre font-bold italic uppercase text-lg leading-none px-6 py-3.5 bg-[#1577c9] text-white transition duration-200 hover:-translate-y-0.5 hover:brightness-110; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
   .bouton-2 { @apply inline-flex items-center justify-center gap-2 font-semibold px-4 py-2.5 rounded-md border border-trait bg-releve text-clair transition-colors hover:border-eclair disabled:opacity-40 disabled:hover:border-trait; }
 }
 
@@ -103,3 +104,6 @@
 .scan { position: absolute; inset: 0; background: linear-gradient(transparent 0 46%, rgba(255,230,0,.35) 48%, #ffe600 50%, transparent 51%); background-size: 100% 200%; animation: scan 1.3s linear infinite; }
 @keyframes scan { from { background-position: 0 100%; } to { background-position: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .anneau { stroke-dasharray: var(--v) 100; } }
+
+.avion { animation: avion 7s ease-in-out infinite; }
+@keyframes avion { 50% { transform: translate(18px, -22px) rotate(4deg); } }

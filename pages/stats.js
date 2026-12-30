@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import Layout, { EnTete } from '../components/Layout';
 import Bilan from '../components/Bilan';
 import { Attente, Erreur, SaisonVide } from '../components/Etat';
+import BandeauCanal from '../components/Canal';
 import useSaison from '../components/useSaison';
 import { saisonCourante } from '../lib/calculs';
 
@@ -18,6 +19,7 @@ export default function Page() {
           {erreur ? <Erreur /> : vide ? <SaisonVide annee={annee} /> : <Bilan paris={paris} />}
         </div>
       )}
+      <BandeauCanal />
     </Layout>
   );
 }

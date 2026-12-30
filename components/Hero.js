@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { euros, pourcent } from '../lib/calculs';
 import { Compteur } from './Mouvement';
+import { BoutonCanal } from './Canal';
 
 const screen = (n) => `/images/cb_accueil_${String(n).padStart(2, '0')}.png`;
 const FORMATS = { 5: '300/162', 8: '300/118', 10: '300/180' };
@@ -51,22 +52,22 @@ export default function Hero({ b, annee }) {
 
       <div className="max-w-7xl mx-auto px-4 pt-12 pb-[430px] lg:py-24 lg:min-h-[720px] flex items-center">
         <div className="monte lg:max-w-[560px]">
-          <h1 className="titre text-[clamp(3.8rem,8vw,7.4rem)] [text-shadow:0_4px_0_rgba(10,15,46,.45)]">
-            <span className="block">Ils boostent.</span><span className="block text-eclair">On compte.</span>
+          <h1 className="titre text-[clamp(2.4rem,12vw,4.4rem)] lg:text-[clamp(3.3rem,5.1vw,4.8rem)] whitespace-nowrap [text-shadow:0_4px_0_rgba(10,15,46,.45)]">
+            <span className="block">Toutes nos<br />cotes boostées.</span><span className="block text-eclair mt-2">Tous les résultats.</span>
           </h1>
-          <p className="text-xl lg:text-2xl max-w-md mt-6">Chaque cote boostée jouée par le canal, 10&nbsp;€ par pari, avec les gains et les pertes au grand jour.</p>
-          <dl className="mt-8 grid grid-cols-[auto_auto_auto] gap-x-6 lg:gap-x-8 w-fit min-h-[68px]">
+          <p className="text-xl xl:text-2xl max-w-md lg:max-w-[370px] xl:max-w-md mt-6">Chaque cote boostée jouée par le canal, 10&nbsp;€ par pari, avec les gains et les pertes au grand jour.</p>
+          <dl className="mt-8 grid grid-cols-[auto_auto_auto] gap-x-6 xl:gap-x-8 w-fit min-h-[68px]">
             {b.total > 0 && [
               [`Gain net ${annee}`, <Compteur key="n" valeur={b.net} format={n => euros(Math.round(n)).replace(/,00/, '')} />],
               ['Réussite', <Compteur key="r" valeur={b.reussite} format={n => pourcent(n)} />],
               ['Cotes jouées', <Compteur key="t" valeur={b.total} />],
             ].map(([n, v], k) => (
-              <div key={n} className={k ? 'border-l border-white/30 pl-5 lg:pl-7' : ''}>
-                <dd className="titre text-3xl lg:text-5xl">{v}</dd><dt className="text-sm mt-1.5">{n}</dt>
+              <div key={n} className={k ? 'border-l border-white/30 pl-5 xl:pl-7' : ''}>
+                <dd className="titre whitespace-nowrap text-[1.7rem] sm:text-3xl xl:text-5xl">{v}</dd><dt className="text-sm mt-1.5">{n}</dt>
               </div>
             ))}
           </dl>
-          <div className="mt-9"><Link href={annee === 2026 ? '/historiques' : '/resultats'} className="bouton">Voir tous les résultats</Link></div>
+          <div className="mt-9 flex flex-wrap gap-3"><Link href={annee === 2026 ? '/historiques' : '/resultats'} className="bouton">Voir tous les résultats</Link><BoutonCanal /></div>
         </div>
       </div>
     </section>

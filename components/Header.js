@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BoutonCanal } from './Canal';
 
 export const MENU = [
   { nom: 'Accueil', href: '/', cle: 'home' },
@@ -23,6 +24,7 @@ export default function Header({ currentPage }) {
               {m.nom}
             </Link>
           ))}
+          {currentPage !== 'admin' && <BoutonCanal className="bouton-canal !text-lg !py-2.5 !px-5 ml-3">Canal gratuit</BoutonCanal>}
         </nav>
       </div>
     </header>

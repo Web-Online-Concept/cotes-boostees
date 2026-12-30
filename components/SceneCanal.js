@@ -29,7 +29,7 @@ export default function SceneCanal() {
         <div className="relative rounded-[42px] border-[9px] border-[#05081c] bg-[#0e1621] shadow-2xl overflow-hidden h-[590px] ring-1 ring-trait">
           <div className="bg-[#17212b] pt-7 pb-3 px-4 flex items-center gap-3">
             <span className="w-10 h-10 rounded-full bg-nuit grid place-items-center"><img src="/images/logo_cb_400.png" alt="" className="w-8" /></span>
-            <span><b className="block text-[15px] leading-tight">CB 2027</b><span className="text-xs text-[#7f91a4]">canal privé</span></span>
+            <span><b className="block text-[15px] leading-tight">CB 2027</b><span className="text-xs text-[#7f91a4]">canal Telegram</span></span>
           </div>
           <div className="p-3">
             <div className="rounded-xl overflow-hidden bg-[#182533]">

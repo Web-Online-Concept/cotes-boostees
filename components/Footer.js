@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BoutonCanal } from './Canal';
 
 export default function Footer() {
   return (
@@ -12,7 +13,8 @@ export default function Footer() {
           </p>
           <p>Les résultats passés ne préjugent pas des résultats futurs. Ce site n'est affilié à aucun bookmaker.</p>
         </div>
-        <div className="text-sm text-doux space-y-3 lg:text-right">
+        <div className="text-sm text-doux space-y-4 lg:text-right">
+          <BoutonCanal />
           <div className="flex flex-wrap lg:justify-end gap-x-5 gap-y-2">
             {[['Mentions légales', '/mentions-legales'], ['Confidentialité', '/politique-confidentialite'], ['Admin', '/admin']].map(([n, h]) => (
               <Link key={h} href={h} className="hover:text-eclair transition-colors">{n}</Link>
