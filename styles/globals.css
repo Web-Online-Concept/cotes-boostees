@@ -90,7 +90,7 @@
 /* ---------- Accueil ---------- */
 .mur-cadre { overflow: hidden; }
 .mur { display: flex; justify-content: center; gap: 18px; height: 150%; margin-top: -12%; transform: perspective(1500px) rotateX(12deg) rotateY(-14deg) rotateZ(7deg) scale(1.08); }
-.mur-colonne { width: clamp(150px, 17vw, 250px); flex: none; animation: mur var(--duree) linear infinite var(--sens); height: max-content; }
+.mur-colonne { width: clamp(150px, 17vw, 320px); flex: none; animation: mur var(--duree) linear infinite var(--sens); height: max-content; }
 .mur-colonne img { width: 100%; object-fit: cover; border-radius: 12px; margin-bottom: 18px; box-shadow: 0 16px 34px rgba(5,8,28,.5); }
 @keyframes mur { to { transform: translateY(-50%); } }
 @media (max-width: 1023px) { .mur-cadre { mask-image: linear-gradient(transparent, #000 22%); } }
@@ -107,3 +107,11 @@
 
 .avion { animation: avion 7s ease-in-out infinite; }
 @keyframes avion { 50% { transform: translate(18px, -22px) rotate(4deg); } }
+
+/* Sur ordinateur, menu + hero occupent exactement la hauteur de l'ecran */
+@media (min-width: 1024px) {
+  .hero { height: calc(100vh - 81px); height: calc(100dvh - 81px); min-height: 460px; }
+  .hero-boutons > a { font-size: clamp(1rem, min(1.25vw, 2.6vh), 1.7rem); padding: clamp(.7rem, 1.7vh, 1.3rem) clamp(.9rem, 1.45vw, 2.2rem); white-space: nowrap; }
+}
+@media (max-width: 1799px) { .mur-colonne:nth-child(n + 4) { display: none; } }
+@media (max-width: 2399px) { .mur-colonne:nth-child(5) { display: none; } }

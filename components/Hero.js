@@ -5,14 +5,14 @@ import { BoutonCanal } from './Canal';
 
 const screen = (n) => `/images/cb_accueil_${String(n).padStart(2, '0')}.png`;
 const FORMATS = { 5: '300/162', 8: '300/118', 10: '300/180' };
-const COLONNES = [[3, 2, 10, 9], [1, 7, 5, 6], [4, 8, 6, 3]];
+const COLONNES = [[3, 2, 10, 9], [1, 7, 5, 6], [4, 8, 6, 3], [9, 5, 1, 10], [2, 7, 8, 4]];
 
 function Mur() {
   return (
     <div className="mur" aria-hidden="true">
       {COLONNES.map((colonne, c) => (
-        <div key={c} className="mur-colonne" style={{ '--duree': `${[46, 58, 50][c]}s`, '--sens': c === 1 ? 'reverse' : 'normal' }}>
-          {[...colonne, ...colonne].map((n, k) => (
+        <div key={c} className="mur-colonne" style={{ '--duree': `${[92, 116, 100, 108, 96][c]}s`, '--sens': c % 2 ? 'reverse' : 'normal' }}>
+          {[...colonne, ...colonne, ...colonne, ...colonne].map((n, k) => (
             <img key={k} src={screen(n)} alt="" style={{ aspectRatio: FORMATS[n] || '300/250' }} />
           ))}
         </div>
@@ -23,7 +23,7 @@ function Mur() {
 
 export default function Hero({ b, annee }) {
   return (
-    <section className="relative overflow-hidden isolate">
+    <section className="hero relative overflow-hidden isolate">
       <div className="absolute inset-0 -z-20" aria-hidden="true">
         <svg width="0" height="0" className="absolute">
           <defs>
@@ -50,24 +50,24 @@ export default function Hero({ b, annee }) {
       <div className="flash absolute inset-0 -z-10 bg-white pointer-events-none" aria-hidden="true" />
       <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-nuit to-transparent -z-10" aria-hidden="true" />
 
-      <div className="max-w-7xl mx-auto px-4 pt-12 pb-[430px] lg:py-24 lg:min-h-[720px] flex items-center">
-        <div className="monte lg:max-w-[560px]">
-          <h1 className="titre text-[clamp(2.4rem,12vw,4.4rem)] lg:text-[clamp(3.3rem,5.1vw,4.8rem)] whitespace-nowrap [text-shadow:0_4px_0_rgba(10,15,46,.45)]">
+      <div className="max-w-7xl lg:max-w-none mx-auto px-4 lg:px-[5.5vw] pt-12 pb-[430px] lg:py-0 lg:h-full flex items-center">
+        <div className="monte lg:w-[37vw]">
+          <h1 className="titre text-[clamp(2.4rem,12vw,4.4rem)] lg:text-[min(4.9vw,11vh)] whitespace-nowrap [text-shadow:0_4px_0_rgba(10,15,46,.45)]">
             <span className="block">Toutes nos<br />cotes boostées.</span><span className="block text-eclair mt-2">Tous les résultats.</span>
           </h1>
-          <p className="text-xl xl:text-2xl max-w-md lg:max-w-[370px] xl:max-w-md mt-6">Chaque cote boostée jouée par le canal, 10&nbsp;€ par pari, avec les gains et les pertes au grand jour.</p>
-          <dl className="mt-8 grid grid-cols-[auto_auto_auto] gap-x-6 xl:gap-x-8 w-fit min-h-[68px]">
+          <p className="text-xl lg:text-[clamp(1.05rem,min(1.65vw,3.2vh),2.4rem)] lg:leading-snug [text-wrap:balance] max-w-md lg:max-w-[32vw] mt-6 lg:mt-[3vh]">Chaque cote boostée jouée par le canal, 10&nbsp;€ par pari, avec les gains et les pertes au grand jour.</p>
+          <dl className="mt-8 lg:mt-[4vh] grid grid-cols-[auto_auto_auto] gap-x-6 lg:gap-x-[1.6vw] w-fit min-h-[68px]">
             {b.total > 0 && [
               [`Gain net ${annee}`, <Compteur key="n" valeur={b.net} format={n => euros(Math.round(n)).replace(/,00/, '')} />],
               ['Réussite', <Compteur key="r" valeur={b.reussite} format={n => pourcent(n)} />],
               ['Cotes jouées', <Compteur key="t" valeur={b.total} />],
             ].map(([n, v], k) => (
-              <div key={n} className={k ? 'border-l border-white/30 pl-5 xl:pl-7' : ''}>
-                <dd className="titre whitespace-nowrap text-[1.7rem] sm:text-3xl xl:text-5xl">{v}</dd><dt className="text-sm mt-1.5">{n}</dt>
+              <div key={n} className={k ? 'border-l border-white/30 pl-5 lg:pl-[1.6vw]' : ''}>
+                <dd className="titre whitespace-nowrap text-[1.7rem] sm:text-3xl lg:text-[min(3.1vw,7vh)] lg:leading-none">{v}</dd><dt className="text-sm lg:text-[clamp(.85rem,.95vw,1.3rem)] mt-1.5">{n}</dt>
               </div>
             ))}
           </dl>
-          <div className="mt-9 flex flex-wrap gap-3"><Link href={annee === 2026 ? '/historiques' : '/resultats'} className="bouton">Voir tous les résultats</Link><BoutonCanal /></div>
+          <div className="mt-9 lg:mt-[4.5vh] flex flex-wrap gap-3 hero-boutons"><Link href={annee === 2026 ? '/historiques' : '/resultats'} className="bouton">Voir tous les résultats</Link><BoutonCanal /></div>
         </div>
       </div>
     </section>
