@@ -10,7 +10,7 @@ export default function Confidentialite() {
         ['Cookies', "Aucun cookie publicitaire ou de mesure d'audience n'est déposé. Un seul cookie technique existe : il sert à la connexion de l'administrateur."],
         ['Données techniques', "Notre hébergeur, Vercel Inc., traite les données de connexion nécessaires au fonctionnement et à la sécurité du site, comme l'adresse IP."],
         ['Publication des cotes', "Les cotes boostées sont envoyées par les membres dans un groupe Telegram privé. Le site en enregistre le bookmaker, le match, le pari, la cote, la mise et le résultat. L'identité des membres n'est ni enregistrée ni affichée. Les messages sont lus par un service d'intelligence artificielle fourni par Anthropic."],
-        ['Anciens abonnés', <>Le service d'abonnement est terminé. Toute personne qui s'était inscrite peut demander l'accès à ses données ou leur suppression à {mail}.</>],
+        ['Anciens abonnés', "Le service d'abonnement est terminé. Les données des anciens abonnés ont été supprimées du site le 31 décembre 2026."],
         ['Vos droits', <>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition, à exercer à {mail}. Vous pouvez aussi saisir la CNIL (cnil.fr).</>],
       ]} />
   );
