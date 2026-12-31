@@ -4,8 +4,12 @@ import Footer from './Footer';
 import BottomBar from './BottomBar';
 import Remonter from './Remonter';
 
+const PARTAGE = ['resultats', 'stats', 'historiques'];
+
 export default function Layout({ page, titre, description, chemin, prive, children }) {
   const url = `https://www.cotes-boostees.com${chemin || ''}`;
+  // Une image de partage par page (WhatsApp, Telegram, Facebook...), celle de l'accueil par defaut
+  const image = `https://www.cotes-boostees.com/images/partage-${PARTAGE.includes(page) ? page : 'accueil'}.jpg`;
   return (
     <>
       <Head>
@@ -19,8 +23,14 @@ export default function Layout({ page, titre, description, chemin, prive, childr
             {description && <meta property="og:description" content={description} />}
             <meta property="og:type" content="website" />
             <meta property="og:url" content={url} />
-            <meta property="og:image" content="https://www.cotes-boostees.com/images/og-image.png" />
+            <meta property="og:site_name" content="Cotes-Boostées.com" />
+            <meta property="og:locale" content="fr_FR" />
+            <meta property="og:image" content={image} />
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
+            <meta property="og:image:alt" content={titre} />
             <meta name="twitter:card" content="summary_large_image" />
+            <meta name="twitter:image" content={image} />
           </>
         )}
       </Head>
