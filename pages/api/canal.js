@@ -5,7 +5,7 @@ import { definirReglage, liens, numeroter, preparerTables, reglage } from '../..
 import { choisirFond } from '../../lib/carte';
 import { MISE } from '../../lib/calculs';
 import { trouverSport } from '../../lib/sports';
-import { connecter, droits, telegram } from '../../lib/telegram';
+import { cleTelephone, connecter, droits, telegram } from '../../lib/telegram';
 
 export const config = { maxDuration: 60 };
 const STATUTS = ['Gagne', 'Perdu', 'Rembourse', 'En Attente'];
@@ -37,6 +37,8 @@ export default async function handler(req, res) {
       const etat = { bot: !!process.env.TELEGRAM_BOT_TOKEN, lecture: !!process.env.ANTHROPIC_API_KEY, connecte: false, erreur: null, droits: {}, liens: await liens() };
       for (const c of ['canal', 'canal_detecte', 'groupe', 'groupe_detecte']) etat[c] = await reglage(c);
       if (etat.bot) {
+        etat.telephone = `https://${req.headers.host}/api/notification?cle=${cleTelephone()}`;
+        etat.notifications = (await sql`SELECT id, recue_le, texte, suite FROM cb_notifications ORDER BY id DESC LIMIT 20`).rows;
         try {
           const w = await telegram('getWebhookInfo');
           etat.connecte = w.url === `https://${req.headers.host}/api/telegram`;

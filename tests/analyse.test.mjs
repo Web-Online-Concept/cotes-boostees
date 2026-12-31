@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { empreinte, dateParis, ressembleACB, trouverBookmaker, trouverLien, trouverMise } from '../lib/analyse.js';
+import { annonceBoost, empreinte, trouverMiseMax, dateParis, ressembleACB, trouverBookmaker, trouverLien, trouverMise } from '../lib/analyse.js';
 import { bilan } from '../lib/calculs.js';
 
 test('bookmaker', () => {
@@ -35,4 +35,13 @@ test('doublons des CB sur plusieurs matchs', () => {
   assert.notEqual(empreinte(a), empreinte({ ...a, pari: 'Arsenal et Chelsea gagnent' }));
   const b = { bookmaker: 'Winamax', match: 'Lens - Lille', pari: 'Lens gagne', cote: 2 };
   assert.equal(empreinte(b), empreinte({ ...b, match: 'Lille - Lens', pari: 'Victoire de Lens' }));
+});
+
+test('notifications des bookmakers', () => {
+  assert.equal(trouverMiseMax('SUPER BOOOST (Mise max. 10 €)'), 10);
+  assert.equal(trouverMiseMax('mise maximale de 20€'), 20);
+  assert.equal(trouverMiseMax('CB 1,50 -> 2,00 (25€ max)'), 25);
+  assert.equal(trouverMiseMax('Ton pari est gagné : 20 €'), null);
+  assert.ok(annonceBoost('🚀 SUPER BOOOST dispo')); assert.ok(annonceBoost('Grosse Cote Boostée')); assert.ok(annonceBoost('CB FLASH : Isak buteur'));
+  assert.ok(!annonceBoost('Ton pari est gagné')); assert.ok(!annonceBoost('Dépôt confirmé'));
 });

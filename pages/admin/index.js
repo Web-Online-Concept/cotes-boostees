@@ -97,6 +97,28 @@ function Liens({ depart }) {
   );
 }
 
+const SUITES = { apercu: 'Aperçu envoyé au groupe', alerte: 'Alerte envoyée au groupe', observee: 'Ressemble à une CB (observation)', autre: 'Autre message', 'mise max trop haute': 'CB à mise max au-dessus de 10 €', 'sans groupe': 'Aucun groupe connecté' };
+
+function Telephone({ etat }) {
+  const [copie, setCopie] = useState(false);
+  if (!etat.telephone) return null;
+  const copier = async () => { try { await navigator.clipboard.writeText(etat.telephone); setCopie(true); setTimeout(() => setCopie(false), 2500); } catch { window.prompt('Copie cette adresse :', etat.telephone); } };
+  return (
+    <details className="panneau p-5 mb-8">
+      <summary className="font-semibold">Notifications du téléphone{etat.notifications.length > 0 && ` : ${etat.notifications.length} dernières reçues`}</summary>
+      <p className="text-doux mt-4 mb-2">Mode observation : les notifications s'affichent ici, rien n'est envoyé au groupe. Adresse à coller dans MacroDroid, à garder pour toi :</p>
+      <div className="flex flex-wrap gap-3"><input readOnly aria-label="Adresse de réception" className="champ flex-1 min-w-60" value={etat.telephone} onFocus={e => e.target.select()} /><button className="bouton-2" onClick={copier}>{copie ? 'Copiée' : 'Copier'}</button></div>
+      {!etat.notifications.length ? <p className="text-doux mt-5">Aucune notification reçue pour l'instant.</p> : (
+        <ul className="mt-5 divide-y divide-trait">
+          {etat.notifications.map(n => (
+            <li key={n.id} className="py-3"><p className="text-sm text-doux">{new Date(n.recue_le).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Paris' })} · {SUITES[n.suite] || 'En traitement'}</p><p className="whitespace-pre-line break-words mt-1">{n.texte}</p></li>
+          ))}
+        </ul>
+      )}
+    </details>
+  );
+}
+
 function Canal() {
   const [d, setD] = useState(null);
   const [erreur, setErreur] = useState('');
@@ -113,6 +135,7 @@ function Canal() {
   return (
     <>
       <Connexion etat={d.etat} recharger={charger} />
+      <Telephone etat={d.etat} />
       <Liens depart={d.etat.liens} />
       <div className="flex flex-wrap gap-3 mb-8">
         <button className="bouton" onClick={() => setAjout(!ajout)}>Ajouter une CB sans Telegram</button>
