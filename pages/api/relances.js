@@ -1,4 +1,4 @@
-import { relancer } from '../../lib/bot';
+import { nettoyerCopies, relancer } from '../../lib/bot';
 import { preparerTables } from '../../lib/canal';
 
 export const config = { maxDuration: 60 };
@@ -10,6 +10,7 @@ export default async function handler(req, res) {
   if (heure < 9 || heure > 21) return res.status(200).json({ relances: 0 });
   try {
     await preparerTables();
+    await nettoyerCopies();
     return res.status(200).json({ relances: await relancer() });
   } catch (e) {
     console.error('Relances', e);
