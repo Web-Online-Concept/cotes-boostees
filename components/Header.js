@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { BoutonCanal } from './Canal';
+import Installer from './Installer';
 
 export const MENU = [
   { nom: 'Accueil', href: '/', cle: 'home' },
@@ -12,7 +13,7 @@ export default function Header({ currentPage }) {
   const menu = currentPage === 'admin' ? [...MENU, { nom: 'Gestion', href: '/admin', cle: 'admin' }] : MENU;
   return (
     <header className="sticky top-0 z-50 bg-nuit/90 backdrop-blur border-b border-trait">
-      <div className="max-w-7xl lg:max-w-none mx-auto px-4 lg:px-[5.5vw] h-16 lg:h-20 flex items-center justify-center lg:justify-between gap-6">
+      <div className="relative max-w-7xl lg:max-w-none mx-auto px-4 lg:px-[5.5vw] h-16 lg:h-20 flex items-center justify-center lg:justify-between gap-6">
         <Link href="/" className="flex items-center gap-3 group">
           <img src="/images/logo_cb_400.png" alt="" width="80" height="57" className="h-11 lg:h-14 w-auto transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3" />
           <span className="titre whitespace-nowrap text-2xl lg:max-xl:text-[1.4rem] xl:text-3xl">Cotes-Boostées<span className="text-eclair">.com</span></span>
@@ -26,6 +27,7 @@ export default function Header({ currentPage }) {
           ))}
           {currentPage !== 'admin' && <BoutonCanal className="bouton-canal !text-lg !py-2.5 !px-5 ml-3 whitespace-nowrap">Canal gratuit</BoutonCanal>}
         </nav>
+        <Installer compact />
       </div>
     </header>
   );

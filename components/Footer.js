@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { BoutonCanal } from './Canal';
+import Installer from './Installer';
 
 export default function Footer() {
   return (
@@ -14,7 +15,7 @@ export default function Footer() {
           <p>Les résultats passés ne préjugent pas des résultats futurs. Ce site n'est affilié à aucun bookmaker.</p>
         </div>
         <div className="text-sm text-doux space-y-4 lg:text-right">
-          <div className="max-lg:hidden"><BoutonCanal /></div>
+          <div className="flex flex-wrap lg:justify-end items-center gap-3"><Installer /><span className="max-lg:hidden"><BoutonCanal /></span></div>
           <div className="flex flex-wrap lg:justify-end gap-x-5 gap-y-1">
             {[['Mentions légales', '/mentions-legales'], ['Confidentialité', '/politique-confidentialite'], ['Admin', '/admin']].map(([n, h]) => (
               <Link key={h} href={h} className="hover:text-eclair transition-colors max-lg:py-3">{n}</Link>
