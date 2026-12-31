@@ -2,6 +2,7 @@ import Head from 'next/head';
 import Header from './Header';
 import Footer from './Footer';
 import BottomBar from './BottomBar';
+import Remonter from './Remonter';
 
 export default function Layout({ page, titre, description, chemin, prive, children }) {
   const url = `https://www.cotes-boostees.com${chemin || ''}`;
@@ -28,6 +29,7 @@ export default function Layout({ page, titre, description, chemin, prive, childr
         <Header currentPage={page} />
         <main className="flex-1 overflow-x-clip">{children}</main>
         <Footer />
+        <Remonter />
         <BottomBar currentPage={page} />
       </div>
     </>

@@ -8,25 +8,30 @@ import useSaison from '../components/useSaison';
 import { saisonCourante } from '../lib/calculs';
 
 export default function Historiques() {
+  const [courante, setCourante] = useState(null);
   const [saisons, setSaisons] = useState([]);
   const [annee, setAnnee] = useState(null);
   useEffect(() => {
     const liste = [];
     for (let a = saisonCourante() - 1; a >= 2026; a--) liste.push(a);
+    setCourante(saisonCourante());
     setSaisons(liste);
     setAnnee(liste[0]);
   }, []);
   const { paris, charge, erreur } = useSaison(annee);
+  // La saison en cours s'ajoute des sa premiere CB
+  const enCours = useSaison(courante);
+  const choix = enCours.paris.length ? [courante, ...saisons] : saisons;
 
   return (
     <Layout page="historiques" chemin="/historiques" titre="Historiques des saisons | Cotes-Boostées.com"
-      description="Les saisons passées de cotes boostées : bilan complet, gains et pertes, détail de chaque pari.">
-      <EnTete titre="Historiques">Les saisons terminées, avec leur bilan et chaque pari en détail.</EnTete>
+      description="Toutes les saisons de cotes boostées : bilan complet, gains et pertes, détail de chaque pari.">
+      <EnTete titre="Historiques">Toutes les saisons, avec leur bilan et chaque pari en détail.</EnTete>
       <div className="max-w-7xl mx-auto px-4">
-        <div className="flex gap-3 mb-10" role="group" aria-label="Choisir une saison">
-          {saisons.map(a => (
+        <div className="flex flex-wrap items-stretch gap-3 mb-10" role="group" aria-label="Choisir une saison">
+          {choix.map(a => (
             <button key={a} onClick={() => setAnnee(a)} aria-pressed={a === annee}
-              className={`titre text-4xl lg:text-5xl px-6 py-3 -skew-x-6 border transition-colors ${a === annee ? 'bg-eclair text-nuit border-eclair' : 'bg-panneau border-trait hover:border-eclair'}`}>{a}</button>
+              className={`titre text-4xl lg:text-5xl px-6 py-3 -skew-x-6 border transition-colors ${a === annee ? 'bg-eclair text-nuit border-eclair' : 'bg-panneau border-trait hover:border-eclair'}`}>{a}{a === courante && <span className="block font-sans not-italic normal-case tracking-normal text-sm font-semibold mt-1">en cours</span>}</button>
           ))}
         </div>
       </div>
