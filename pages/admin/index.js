@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useState } from 'react';
 import AdminPorte, { Champ, appel } from '../../components/AdminPorte';
 import Statut from '../../components/Statut';
+import { SPORTS } from '../../lib/sports';
 import { BOOKMAKERS, LIBELLES, cote, jour, saisonCourante } from '../../lib/calculs';
 
 const aujourdhui = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
 
 function Fiche({ pari, fini, annuler }) {
   const [f, setF] = useState({
-    date: pari?.date || aujourdhui(), bookmaker: pari?.bookmaker || '', match: pari?.match || '', pari: pari?.pari || '',
+    date: pari?.date || aujourdhui(), bookmaker: pari?.bookmaker || '', sport: pari ? pari.sport || '' : 'Football', match: pari?.match || '', pari: pari?.pari || '',
     cote_base: pari?.cote_base || '', cote: pari?.cote || '', mise: pari?.mise ? String(Number(pari.mise)) : '10', statut: pari?.statut || 'En Attente',
   });
   const [occupe, setOccupe] = useState(false);
@@ -26,7 +27,8 @@ function Fiche({ pari, fini, annuler }) {
         <Champ label="Bookmaker" id={id('bookmaker')}><input required list="books" {...c('bookmaker')} /><datalist id="books">{BOOKMAKERS.map(b => <option key={b} value={b} />)}</datalist></Champ>
         <Champ label="Cote de départ" id={id('cote_base')}><input inputMode="decimal" placeholder="1,80" {...c('cote_base')} /></Champ>
         <Champ label="Cote boostée" id={id('cote')}><input inputMode="decimal" required placeholder="2,50" {...c('cote')} /></Champ>
-        <Champ label="Match" id={id('match')} className="col-span-2"><input required {...c('match')} /></Champ>
+        <Champ label="Match" id={id('match')}><input required {...c('match')} /></Champ>
+        <Champ label="Sport" id={id('sport')}><select {...c('sport')}><option value="">Non précisé</option>{SPORTS.map(s => <option key={s}>{s}</option>)}</select></Champ>
         <Champ label="Mise (€)" id={id('mise')}><input inputMode="decimal" required {...c('mise')} /></Champ>
         <Champ label="Résultat" id={id('statut')}><select {...c('statut')}>{Object.entries(LIBELLES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></Champ>
         <Champ label="Pari" id={id('pari')} className="col-span-2 lg:col-span-4"><input required {...c('pari')} /></Champ>

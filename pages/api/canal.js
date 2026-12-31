@@ -4,6 +4,7 @@ import { accueillir, actualiser, supprimer } from '../../lib/bot';
 import { definirReglage, liens, numeroter, preparerTables, reglage } from '../../lib/canal';
 import { choisirFond } from '../../lib/carte';
 import { MISE } from '../../lib/calculs';
+import { trouverSport } from '../../lib/sports';
 import { connecter, droits, telegram } from '../../lib/telegram';
 
 export const config = { maxDuration: 60 };
@@ -21,7 +22,7 @@ function verifier(b) {
   if (base !== null && !(base > 1 && base <= 500)) throw new Error('Cote de départ invalide');
   if (!STATUTS.includes(b.statut)) throw new Error('Résultat invalide');
   if (!String(b.match || '').trim() || !String(b.pari || '').trim()) throw new Error('Le match et le pari sont obligatoires');
-  return { date: b.date, saison: Number(b.date.slice(0, 4)), bookmaker, cote, base, mise, statut: b.statut,
+  return { date: b.date, saison: Number(b.date.slice(0, 4)), bookmaker, sport: trouverSport(b.sport), cote, base, mise, statut: b.statut,
     match: String(b.match || '').trim().slice(0, 120), pari: String(b.pari || '').trim().slice(0, 220) };
 }
 
@@ -31,7 +32,7 @@ export default async function handler(req, res) {
     await preparerTables();
 
     if (req.method === 'GET') {
-      const { rows } = await sql`SELECT id, saison, numero, to_char(date, 'YYYY-MM-DD') AS date, bookmaker, match, pari, cote_base, cote, mise, statut
+      const { rows } = await sql`SELECT id, saison, numero, to_char(date, 'YYYY-MM-DD') AS date, bookmaker, sport, match, pari, cote_base, cote, mise, statut
         FROM cb_paris WHERE etat = 'publie' ORDER BY saison DESC, numero DESC`;
       const etat = { bot: !!process.env.TELEGRAM_BOT_TOKEN, lecture: !!process.env.ANTHROPIC_API_KEY, connecte: false, erreur: null, droits: {}, liens: await liens() };
       for (const c of ['canal', 'canal_detecte', 'groupe', 'groupe_detecte']) etat[c] = await reglage(c);
@@ -56,8 +57,8 @@ export default async function handler(req, res) {
         if (cible === 'groupe') await accueillir(d.id).catch(e => console.error('Accueil', e));
       } else if (action === 'ajouter') {
         const p = verifier(req.body);
-        const { rows: [n] } = await sql`INSERT INTO cb_paris (saison, date, bookmaker, match, pari, cote_base, cote, mise, statut, fond)
-          VALUES (${p.saison}, ${p.date}, ${p.bookmaker}, ${p.match}, ${p.pari}, ${p.base}, ${p.cote}, ${p.mise}, ${p.statut}, ${choisirFond(p.bookmaker)}) RETURNING id`;
+        const { rows: [n] } = await sql`INSERT INTO cb_paris (saison, date, bookmaker, sport, match, pari, cote_base, cote, mise, statut, fond)
+          VALUES (${p.saison}, ${p.date}, ${p.bookmaker}, ${p.sport}, ${p.match}, ${p.pari}, ${p.base}, ${p.cote}, ${p.mise}, ${p.statut}, ${choisirFond(p.bookmaker)}) RETURNING id`;
         await numeroter(n.id, p.date, true);
       } else if (action === 'liens') {
         const propres = {};
@@ -76,7 +77,7 @@ export default async function handler(req, res) {
       const { rows: [avant] } = await sql`SELECT saison, bookmaker, fond FROM cb_paris WHERE id = ${id}`;
       if (!avant) return res.status(404).json({ message: 'CB introuvable' });
       if (avant.saison !== p.saison) return res.status(400).json({ message: "La date doit rester dans la même année" });
-      await sql`UPDATE cb_paris SET date = ${p.date}, bookmaker = ${p.bookmaker}, match = ${p.match}, pari = ${p.pari}, cote_base = ${p.base}, cote = ${p.cote},
+      await sql`UPDATE cb_paris SET date = ${p.date}, bookmaker = ${p.bookmaker}, sport = ${p.sport}, match = ${p.match}, pari = ${p.pari}, cote_base = ${p.base}, cote = ${p.cote},
         mise = ${p.mise}, statut = ${p.statut}, fond = ${avant.bookmaker === p.bookmaker && avant.fond ? avant.fond : choisirFond(p.bookmaker)}, modifie_le = now() WHERE id = ${id}`;
       if (process.env.TELEGRAM_BOT_TOKEN) {
         try { await actualiser(id); } catch (e) { console.error('Actualisation', e); return res.status(200).json({ ok: true, avertissement: "Enregistré sur le site, mais l'image du canal n'a pas pu être changée." }); }

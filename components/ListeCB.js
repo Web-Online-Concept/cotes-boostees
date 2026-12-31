@@ -2,10 +2,11 @@ import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
 import { LIBELLES, cote, euros, gainNet, jour, ordre } from '../lib/calculs';
 import Statut from './Statut';
+import Sport from './Sport';
 import Bookmaker from './Bookmaker';
 
 const PAR_PAGE = 20;
-const VIDE = { q: '', book: '', statut: '', du: '', au: '' };
+const VIDE = { q: '', book: '', sport: '', statut: '', du: '', au: '' };
 const couleur = (g) => (g > 0 ? 'text-gain' : g < 0 ? 'text-perte' : 'text-doux');
 const gainTexte = (p) => (p.statut === 'En Attente' ? '…' : euros(gainNet(p)));
 
@@ -20,13 +21,14 @@ export default function ListeCB({ paris }) {
   const [page, setPage] = useState(1);
   const change = (cle) => (e) => { setF({ ...f, [cle]: e.target.value }); setPage(1); };
   const books = useMemo(() => [...new Set(paris.map(p => p.bookmaker))].sort(), [paris]);
+  const sports = useMemo(() => [...new Set(paris.map(p => p.sport).filter(Boolean))].sort(), [paris]);
   const detail = paris.some(p => p.match || p.pari);
 
   const liste = useMemo(() => {
     const q = f.q.trim().toLowerCase();
     return paris.filter(p =>
       (!q || [p.numero, p.match, p.pari].some(t => t?.toLowerCase().includes(q))) &&
-      (!f.book || p.bookmaker === f.book) && (!f.statut || p.statut === f.statut) &&
+      (!f.book || p.bookmaker === f.book) && (!f.sport || p.sport === f.sport) && (!f.statut || p.statut === f.statut) &&
       (!f.du || p.date >= f.du) && (!f.au || p.date <= f.au)
     ).sort((a, b) => ordre(b, a));
   }, [paris, f]);
@@ -38,7 +40,7 @@ export default function ListeCB({ paris }) {
 
   return (
     <div>
-      <div className="grid grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] gap-3">
+      <div className={`grid grid-cols-2 gap-3 ${sports.length ? 'lg:grid-cols-[1.4fr_1fr_1fr_1fr_1fr_1fr]' : 'lg:grid-cols-[1.6fr_1fr_1fr_1fr_1fr]'}`}>
         <div className="col-span-2 lg:col-span-1">
           <label className="etiquette" htmlFor="q">Rechercher</label>
           <div className="relative"><Search className="absolute left-3 top-3.5 w-4 h-4 text-doux" aria-hidden="true" />
@@ -46,6 +48,8 @@ export default function ListeCB({ paris }) {
         </div>
         <div><label className="etiquette" htmlFor="book">Bookmaker</label>
           <select id="book" className="champ" value={f.book} onChange={change('book')}><option value="">Tous</option>{books.map(b => <option key={b}>{b}</option>)}</select></div>
+        {!!sports.length && <div className="col-span-2 lg:col-span-1"><label className="etiquette" htmlFor="sport">Sport</label>
+          <select id="sport" className="champ" value={f.sport} onChange={change('sport')}><option value="">Tous</option>{sports.map(s => <option key={s}>{s}</option>)}</select></div>}
         <div><label className="etiquette" htmlFor="statut">Résultat</label>
           <select id="statut" className="champ" value={f.statut} onChange={change('statut')}><option value="">Tous</option>{Object.entries(LIBELLES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
         <div className="min-w-0"><label className="etiquette" htmlFor="du">Du</label><input id="du" type="date" className="champ" value={f.du} onChange={change('du')} /></div>
@@ -73,7 +77,7 @@ export default function ListeCB({ paris }) {
                 <td className="px-4 py-3 font-semibold whitespace-nowrap">{p.numero}</td>
                 <td className="px-4 py-3 text-doux chiffres whitespace-nowrap">{jour(p.date)}</td>
                 <td className="px-4 py-3"><Bookmaker nom={p.bookmaker} /></td>
-                {detail && <td className="px-4 py-3 max-w-md"><span className="block font-semibold">{p.match}</span><span className="block text-doux text-sm">{p.pari}</span></td>}
+                {detail && <td className="px-4 py-3 max-w-md"><span className="block font-semibold"><Sport nom={p.sport} />{p.match}</span><span className="block text-doux text-sm">{p.pari}</span></td>}
                 <td className="px-4 py-3 text-right"><Cote p={p} /></td>
                 <td className="px-4 py-3"><Statut statut={p.statut} /></td>
                 <td className={`px-4 py-3 text-right font-semibold chiffres whitespace-nowrap ${couleur(gainNet(p))}`}>{gainTexte(p)}<Mise p={p} /></td>
@@ -90,7 +94,7 @@ export default function ListeCB({ paris }) {
               <div><p className="font-semibold"><Bookmaker nom={p.bookmaker} /></p><p className="text-sm text-doux mt-1.5">{p.numero} · {jour(p.date)}</p></div>
               <Statut statut={p.statut} />
             </div>
-            {(p.match || p.pari) && <div className="mt-3"><p className="font-semibold">{p.match}</p><p className="text-doux text-sm">{p.pari}</p></div>}
+            {(p.match || p.pari) && <div className="mt-3"><p className="font-semibold"><Sport nom={p.sport} />{p.match}</p><p className="text-doux text-sm">{p.pari}</p></div>}
             <div className="flex justify-between items-end mt-3 pt-3 border-t border-trait"><Cote p={p} /><span className={`font-semibold text-lg chiffres ${couleur(gainNet(p))}`}>{gainTexte(p)}<Mise p={p} /></span></div>
           </li>
         ))}
