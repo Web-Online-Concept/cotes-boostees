@@ -86,7 +86,7 @@ function Liens({ depart }) {
     <details className="panneau p-5 mb-8">
       <summary className="font-semibold">Pages « cotes boostées » des bookmakers</summary>
       <form onSubmit={garder} className="grid lg:grid-cols-2 gap-4 mt-4">
-        {['Winamax', 'Betclic', 'Unibet', 'Parions Sport', 'Bet365', 'PMU'].map(b => (
+        {['Winamax', 'Betclic', 'Unibet', 'Bet365', 'PMU'].map(b => (
           <Champ key={b} label={b} id={`lien-${b}`}><input id={`lien-${b}`} type="url" className="champ" placeholder="Pas de lien" value={l[b] || ''} onChange={e => setL({ ...l, [b]: e.target.value })} /></Champ>
         ))}
         <div className="col-span-full flex items-center gap-4"><button className="bouton">Enregistrer les liens</button>{m && <p role="status" className={m[0] ? 'text-perte' : 'text-gain'}>{m[1]}</p>}</div>

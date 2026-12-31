@@ -5,7 +5,7 @@ import { bilan } from '../lib/calculs.js';
 
 test('bookmaker', () => {
   assert.equal(trouverBookmaker('https://www.betclic.fr/basketball'), 'Betclic');
-  assert.equal(trouverBookmaker('PSEL Lens - Lille'), 'Parions Sport');
+  assert.equal(trouverBookmaker('PSEL Lens - Lille'), 'Unibet');
   assert.equal(trouverBookmaker('Lens - Lille'), null);
 });
 test('mise', () => {
