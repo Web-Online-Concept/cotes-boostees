@@ -2,13 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import { Send, ScanLine, Trophy, TrendingUp } from 'lucide-react';
 
 const ETAPES = [
-  [Send, 'Un membre publie', 'La capture de la cote boostée arrive sur le canal Telegram.'],
-  [ScanLine, 'Le site la lit', "Bookmaker, match, pari et cote sont relevés sur l'image."],
-  [Trophy, 'Le match se termine', 'Le membre ajoute le résultat\u00a0: gagné, perdu ou remboursé.'],
-  [TrendingUp, 'Le solde bouge', 'Gain ou perte sur 10\u00a0€, et toutes les statistiques suivent.'],
+  [Send, 'Un membre repère une cote', 'Il envoie sa capture à notre robot, sur Telegram.'],
+  [ScanLine, 'La CB est publiée', 'Le robot lit la cote, fabrique son image numérotée et la publie sur le canal.'],
+  [Trophy, 'Le match se termine', 'Un membre indique le résultat\u00a0: gagné, perdu ou remboursé.'],
+  [TrendingUp, 'Le solde bouge', "L'image du canal et toutes les statistiques du site se mettent à jour."],
 ];
 
-// Exemple illustratif : 10 € a 2,40 = +14 €
+// Exemple illustratif : 10 € a 2,00 = +10 €
 export default function SceneCanal() {
   const ref = useRef(null);
   const [e, setE] = useState(3);
@@ -29,24 +29,23 @@ export default function SceneCanal() {
         <div className="relative rounded-[42px] border-[9px] border-[#05081c] bg-[#0e1621] shadow-2xl overflow-hidden h-[590px] ring-1 ring-trait">
           <div className="bg-[#17212b] pt-7 pb-3 px-4 flex items-center gap-3">
             <span className="w-10 h-10 rounded-full bg-nuit grid place-items-center"><img src="/images/logo_cb_400.png" alt="" className="w-8" /></span>
-            <span><b className="block text-[15px] leading-tight">CB 2027</b><span className="text-xs text-[#7f91a4]">canal Telegram</span></span>
+            <span><b className="block text-[15px] leading-tight">Cotes Boostées</b><span className="text-xs text-[#7f91a4]">canal Telegram</span></span>
           </div>
           <div className="p-3">
             <div className="rounded-xl overflow-hidden bg-[#182533]">
               <div className="relative">
-                <img src="/images/cb_accueil_03.png" alt="" className="w-full block" />
-                {e === 1 && <div className="scan" />}
+                <img src={e >= 2 ? '/images/cb_exemple_gagne.jpg' : e === 1 ? '/images/cb_exemple.jpg' : '/images/cb_accueil_09.png'} alt="" className="w-full block aspect-[6/5] object-cover" />
+                {e === 0 && <div className="scan" />}
               </div>
-              <div className="px-3 py-2.5 text-sm min-h-[86px]">
-                <span className="text-[#6ab3f3]">betclic.fr/cotes-boostees</span>
-                {e >= 2 && <span className="saute !block text-3xl mt-1 leading-none">✅</span>}
+              <div className="px-3 py-2.5 text-sm min-h-[92px] leading-snug">
+                {e === 0 ? <span className="text-[#7f91a4]">Lecture de la capture…</span> : <><b className="block">CB 001 · Winamax</b>Marseille - Ajax<br /><s className="text-[#7f91a4]">1,50</s> → <b>2,00</b> · mise 10 €</>}
               </div>
             </div>
             <div className={`mt-3 rounded-xl border p-3.5 transition-all duration-500 bg-panneau ${e >= 1 ? 'opacity-100 border-eclair' : 'opacity-0 translate-y-6 border-trait'}`}>
-              <div className="flex justify-between text-sm"><b>Betclic</b><span className="text-doux">Chelsea - Arsenal</span></div>
+              <div className="flex justify-between text-sm"><b>Sur le site</b><span className="text-doux">CB 001</span></div>
               <div className="flex justify-between items-end mt-2">
-                <span className="titre text-4xl text-eclair"><s className="text-lg text-doux mr-2">1,78</s>2,40</span>
-                <span key={e === 3} className={`titre text-3xl saute ${e === 3 ? 'text-gain' : 'text-doux'}`}>{e === 3 ? '+14,00 €' : 'En cours'}</span>
+                <span className="titre text-4xl text-eclair"><s className="text-lg text-doux mr-2">1,50</s>2,00</span>
+                <span key={e === 3} className={`titre text-3xl saute ${e === 3 ? 'text-gain' : 'text-doux'}`}>{e === 3 ? '+10,00 €' : 'En cours'}</span>
               </div>
             </div>
           </div>

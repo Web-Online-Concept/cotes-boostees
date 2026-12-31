@@ -9,7 +9,7 @@ export default function Confidentialite() {
         ['Un site en lecture seule', "La consultation du site ne demande ni compte, ni inscription, ni paiement. Aucun formulaire ne collecte de données sur les visiteurs."],
         ['Cookies', "Aucun cookie publicitaire ou de mesure d'audience n'est déposé. Un seul cookie technique existe : il sert à la connexion de l'administrateur."],
         ['Données techniques', "Notre hébergeur, Vercel Inc., traite les données de connexion nécessaires au fonctionnement et à la sécurité du site, comme l'adresse IP."],
-        ['Publications du canal', "Le site enregistre les captures et les textes publiés sur le canal Telegram pour en extraire le bookmaker, le pari, la cote et le résultat. L'identité des membres n'est ni enregistrée ni affichée. Les captures sont lues par un service d'intelligence artificielle fourni par Anthropic."],
+        ['Publication des cotes', "Les cotes boostées sont envoyées par les membres dans un groupe Telegram privé. Le site en enregistre le bookmaker, le match, le pari, la cote, la mise et le résultat. L'identité des membres n'est ni enregistrée ni affichée. Les messages sont lus par un service d'intelligence artificielle fourni par Anthropic."],
         ['Anciens abonnés', <>Le service d'abonnement est terminé. Toute personne qui s'était inscrite peut demander l'accès à ses données ou leur suppression à {mail}.</>],
         ['Vos droits', <>Conformément au RGPD, vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition, à exercer à {mail}. Vous pouvez aussi saisir la CNIL (cnil.fr).</>],
       ]} />

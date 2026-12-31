@@ -16,31 +16,25 @@ function Fiche({ pari, fini, annuler }) {
   const id = (k) => `${k}-${pari?.id || 'n'}`;
   const faire = async (methode, corps) => {
     setOccupe(true); setErreur('');
-    try { await appel('/api/canal', methode, corps); await fini(); } catch (e) { setErreur(e.message); }
+    try { const r = await appel('/api/canal', methode, corps); await fini(); if (r.avertissement) window.alert(r.avertissement); } catch (e) { setErreur(e.message); }
     setOccupe(false);
   };
   return (
-    <form className="panneau p-5 grid lg:grid-cols-[280px_1fr] gap-6" onSubmit={e => { e.preventDefault(); faire(pari ? 'PUT' : 'POST', pari ? { ...f, id: pari.id } : { ...f, action: 'ajouter' }); }}>
-      <div>
-        {pari?.photo ? <img src={`/api/canal?photo=${pari.id}`} alt="Screen publié sur le canal" className="w-full rounded-md border border-trait" /> : <p className="text-doux">{pari ? 'Pas de screen.' : 'Ajout manuel, sans passer par le canal.'}</p>}
-        {pari?.motif && <p className="text-eclair font-semibold mt-3">{pari.motif}</p>}
-        {pari?.texte && <p className="text-doux text-sm mt-2 whitespace-pre-line break-all">{pari.texte}</p>}
-      </div>
+    <form className="panneau p-5" onSubmit={e => { e.preventDefault(); faire(pari ? 'PUT' : 'POST', pari ? { ...f, id: pari.id } : { ...f, action: 'ajouter' }); }}>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 content-start">
         <Champ label="Date" id={id('date')}><input type="date" required {...c('date')} /></Champ>
-        <Champ label="Bookmaker" id={id('bookmaker')}><select required {...c('bookmaker')}><option value="">Choisir</option>{BOOKMAKERS.map(b => <option key={b}>{b}</option>)}</select></Champ>
+        <Champ label="Bookmaker" id={id('bookmaker')}><input required list="books" {...c('bookmaker')} /><datalist id="books">{BOOKMAKERS.map(b => <option key={b} value={b} />)}</datalist></Champ>
         <Champ label="Cote de départ" id={id('cote_base')}><input inputMode="decimal" placeholder="1,80" {...c('cote_base')} /></Champ>
         <Champ label="Cote boostée" id={id('cote')}><input inputMode="decimal" required placeholder="2,50" {...c('cote')} /></Champ>
-        <Champ label="Match" id={id('match')} className="col-span-2"><input {...c('match')} /></Champ>
+        <Champ label="Match" id={id('match')} className="col-span-2"><input required {...c('match')} /></Champ>
         <Champ label="Mise (€)" id={id('mise')}><input inputMode="decimal" required {...c('mise')} /></Champ>
         <Champ label="Résultat" id={id('statut')}><select {...c('statut')}>{Object.entries(LIBELLES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></Champ>
-        <Champ label="Pari" id={id('pari')} className="col-span-2 lg:col-span-4"><input {...c('pari')} /></Champ>
+        <Champ label="Pari" id={id('pari')} className="col-span-2 lg:col-span-4"><input required {...c('pari')} /></Champ>
         {erreur && <p role="alert" className="col-span-full text-perte">{erreur}</p>}
         <div className="col-span-full flex flex-wrap gap-3">
-          <button className="bouton" disabled={occupe}>{!pari ? 'Ajouter' : pari.a_verifier ? 'Valider et publier' : 'Enregistrer'}</button>
-          {pari?.photo && <button type="button" className="bouton-2" disabled={occupe} onClick={() => faire('POST', { action: 'relire', id: pari.id })}>{occupe ? 'Patiente…' : 'Relire le screen'}</button>}
+          <button className="bouton" disabled={occupe}>{occupe ? 'Patiente…' : pari ? 'Enregistrer' : 'Ajouter'}</button>
           {annuler && <button type="button" className="bouton-2" onClick={annuler}>Annuler</button>}
-          {pari && <button type="button" className="bouton-2 text-perte ml-auto" disabled={occupe} onClick={() => window.confirm('Supprimer définitivement ce pari ?') && faire('DELETE', { id: pari.id })}>Supprimer</button>}
+          {pari && <button type="button" className="bouton-2 text-perte ml-auto" disabled={occupe} onClick={() => window.confirm('Supprimer définitivement cette CB, du site et du canal ?') && faire('DELETE', { id: pari.id })}>Supprimer</button>}
         </div>
       </div>
     </form>
@@ -49,18 +43,27 @@ function Fiche({ pari, fini, annuler }) {
 
 function Connexion({ etat, recharger }) {
   const [erreur, setErreur] = useState('');
-  const agir = (action) => async () => { setErreur(''); try { await appel('/api/canal', 'POST', { action }); await recharger(); } catch (e) { setErreur(e.message); } };
-  const nouveau = etat.detecte && etat.detecte.id !== etat.canal?.id;
-  const pret = etat.bot && etat.lecture && etat.connecte && etat.canal;
+  const agir = (corps) => async () => { setErreur(''); try { await appel('/api/canal', 'POST', corps); await recharger(); } catch (e) { setErreur(e.message); } };
+  const bot = etat.nom ? `@${etat.nom}` : 'le bot';
+  const lieu = (cible, nom, aide, droitsVoulus) => {
+    const c = etat[cible], d = etat[`${cible}_detecte`], droits = etat.droits[cible];
+    const nouveau = d && d.id !== c?.id;
+    const manquants = droits ? droitsVoulus.filter(([k]) => !droits[k]).map(([, n]) => n) : [];
+    return [!!c && !manquants.length, nom,
+      c ? (manquants.length ? `${c.titre} : donne à ${bot} les droits suivants : ${manquants.join(', ')}` : c.titre) : nouveau ? `Détecté : ${d.titre}` : aide,
+      nouveau && [{ action: 'autoriser', cible }, `Utiliser « ${d.titre} »`]];
+  };
   const lignes = [
-    [etat.bot, 'Bot Telegram', etat.bot ? 'Clé enregistrée' : 'Clé du bot à ajouter'],
+    [etat.bot, 'Bot Telegram', etat.bot ? bot : 'Clé du bot à ajouter'],
     [etat.lecture, 'Lecture des screens', etat.lecture ? 'Clé enregistrée' : 'Clé Anthropic à ajouter'],
-    [etat.connecte, 'Liaison avec le site', etat.connecte ? 'Active' : 'À activer', etat.bot && !etat.connecte && ['connecter', 'Activer la liaison']],
-    [!!etat.canal, 'Canal', etat.canal?.titre || (nouveau ? `Détecté : ${etat.detecte.titre}` : 'Ajoute le bot comme administrateur du canal'), nouveau && ['autoriser', `Utiliser « ${etat.detecte.titre} »`]],
+    [etat.connecte, 'Liaison avec le site', etat.connecte ? 'Active' : 'À activer', etat.bot && !etat.connecte && [{ action: 'connecter' }, 'Activer la liaison']],
+    lieu('groupe', 'Groupe des membres', `Ajoute ${bot} comme administrateur du groupe privé`, [['admin', 'être administrateur']]),
+    lieu('canal', 'Canal public', `Ajoute ${bot} comme administrateur du canal`, [['publier', 'publier'], ['modifier', 'modifier les messages'], ['supprimer', 'supprimer les messages']]),
   ];
+  const pret = lignes.every(l => l[0]);
   return (
-    <details className="panneau p-5 mb-8" open={!pret || nouveau}>
-      <summary className="font-semibold">{pret ? `Canal connecté : ${etat.canal.titre}` : 'Connexion du canal à terminer'}</summary>
+    <details className="panneau p-5 mb-8" open={!pret || lignes.some(l => l[3])}>
+      <summary className="font-semibold">{pret ? `Tout est connecté : ${etat.groupe.titre} → ${etat.canal.titre}` : 'Connexion à Telegram à terminer'}</summary>
       <ul className="mt-4 divide-y divide-trait">
         {lignes.map(([ok, nom, texte, bouton]) => (
           <li key={nom} className="py-3 flex flex-wrap items-center gap-x-4 gap-y-2">
@@ -70,7 +73,24 @@ function Connexion({ etat, recharger }) {
           </li>
         ))}
       </ul>
-      {(erreur || etat.erreur) && <p role="alert" className="text-perte mt-2">{erreur || `Dernière erreur Telegram : ${etat.erreur}`}</p>}
+      {(erreur || etat.erreur) && <p role="alert" className="text-perte mt-2">{erreur || `Erreur Telegram : ${etat.erreur}`}</p>}
+    </details>
+  );
+}
+
+function Liens({ depart }) {
+  const [l, setL] = useState(depart);
+  const [m, setM] = useState(null);
+  const garder = async (e) => { e.preventDefault(); try { await appel('/api/canal', 'POST', { action: 'liens', liens: l }); setM([false, 'Liens enregistrés']); } catch (x) { setM([true, x.message]); } };
+  return (
+    <details className="panneau p-5 mb-8">
+      <summary className="font-semibold">Pages « cotes boostées » des bookmakers</summary>
+      <form onSubmit={garder} className="grid lg:grid-cols-2 gap-4 mt-4">
+        {['Winamax', 'Betclic', 'Unibet', 'Parions Sport', 'Bet365', 'PMU'].map(b => (
+          <Champ key={b} label={b} id={`lien-${b}`}><input id={`lien-${b}`} type="url" className="champ" placeholder="Pas de lien" value={l[b] || ''} onChange={e => setL({ ...l, [b]: e.target.value })} /></Champ>
+        ))}
+        <div className="col-span-full flex items-center gap-4"><button className="bouton">Enregistrer les liens</button>{m && <p role="status" className={m[0] ? 'text-perte' : 'text-gain'}>{m[1]}</p>}</div>
+      </form>
     </details>
   );
 }
@@ -86,30 +106,24 @@ function Canal() {
   useEffect(() => { charger(); }, [charger]);
   if (erreur) return <p role="alert" className="panneau p-6 text-perte">{erreur}</p>;
   if (!d) return <p className="text-doux" role="status">Chargement…</p>;
-  const aVerifier = d.paris.filter(p => p.a_verifier);
-  const publies = d.paris.filter(p => !p.a_verifier);
+  const publies = d.paris;
   const fini = async () => { setOuvert(null); setAjout(false); await charger(); };
   return (
     <>
       <Connexion etat={d.etat} recharger={charger} />
+      <Liens depart={d.etat.liens} />
       <div className="flex flex-wrap gap-3 mb-8">
-        <button className="bouton" onClick={() => setAjout(!ajout)}>Ajouter un pari à la main</button>
+        <button className="bouton" onClick={() => setAjout(!ajout)}>Ajouter une CB sans Telegram</button>
         <button className="bouton-2" onClick={charger}>Actualiser</button>
       </div>
       {ajout && <div className="mb-8"><Fiche fini={fini} annuler={() => setAjout(false)} /></div>}
-      {!!aVerifier.length && (
-        <section className="mb-12">
-          <h2 className="titre text-3xl mb-4">À vérifier <span className="text-eclair">{aVerifier.length}</span></h2>
-          <div className="space-y-4">{aVerifier.map(p => <Fiche key={`${p.id}-${p.cote}-${p.statut}`} pari={p} fini={fini} />)}</div>
-        </section>
-      )}
       <h2 className="titre text-3xl mb-4">Publiés</h2>
-      {!publies.length && <p className="panneau p-6 text-doux">Aucun pari publié pour l'instant.</p>}
+      {!publies.length && <p className="panneau p-6 text-doux">Aucune CB publiée pour l'instant.</p>}
       <ul className="space-y-2">
         {publies.map(p => ouvert === p.id ? <li key={p.id}><Fiche pari={p} fini={fini} annuler={() => setOuvert(null)} /></li> : (
           <li key={p.id}>
             <button onClick={() => setOuvert(p.id)} className="panneau w-full text-left p-4 flex flex-wrap items-center gap-x-5 gap-y-2 hover:border-eclair transition-colors">
-              <span className="text-doux chiffres">{jour(p.date)}</span><span className="font-semibold">{p.bookmaker}</span>
+              <span className="font-semibold">CB {String(p.numero).padStart(3, '0')}</span><span className="text-doux chiffres">{jour(p.date)}</span><span className="font-semibold">{p.bookmaker}</span>
               <span className="flex-1 min-w-52">{[p.match, p.pari].filter(Boolean).join(' · ')}{p.saison < 2027 && <span className="text-eclair"> (test, non affiché sur le site)</span>}</span>
               <b className="titre text-2xl text-eclair">{cote(p.cote)}</b><Statut statut={p.statut} />
             </button>
