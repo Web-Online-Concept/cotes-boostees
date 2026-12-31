@@ -36,9 +36,9 @@ export default function Layout({ page, titre, description, chemin, prive, childr
 
 export function EnTete({ titre, children }) {
   return (
-    <div className="max-w-7xl mx-auto px-4 pt-12 lg:pt-16 pb-8 monte">
-      <h1 className="titre text-6xl lg:text-8xl">{titre}</h1>
-      {children && <div className="text-lg text-doux max-w-2xl mt-4">{children}</div>}
+    <div className="max-w-7xl mx-auto px-4 pt-8 lg:pt-16 pb-6 lg:pb-8 monte">
+      <h1 className="titre text-[clamp(2.6rem,13vw,3.75rem)] lg:text-8xl">{titre}</h1>
+      {children && <div className="text-lg text-doux max-w-2xl mt-3 lg:mt-4">{children}</div>}
     </div>
   );
 }

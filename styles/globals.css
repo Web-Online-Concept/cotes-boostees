@@ -108,6 +108,13 @@
 .avion { animation: avion 7s ease-in-out infinite; }
 @keyframes avion { 50% { transform: translate(18px, -22px) rotate(4deg); } }
 
+/* Sur telephone et tablette : en-tete + hero + defilant + menu du bas = un ecran */
+@media (max-width: 1023px) {
+  .ecran-hero { height: calc(100vh - 126px - env(safe-area-inset-bottom)); height: calc(100svh - 126px - env(safe-area-inset-bottom)); min-height: 490px; max-height: 760px; display: flex; flex-direction: column; }
+  .hero { flex: 1; min-height: 0; }
+  .hero-boutons > a { padding-inline: .5rem; white-space: nowrap; }
+}
+
 /* Sur ordinateur, menu + hero occupent exactement la hauteur de l'ecran */
 @media (min-width: 1024px) {
   .ecran-hero { height: calc(100vh - 81px); height: calc(100dvh - 81px); min-height: 500px; display: flex; flex-direction: column; }

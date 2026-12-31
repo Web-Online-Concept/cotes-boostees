@@ -15,11 +15,11 @@ export function BoutonCanal({ children = 'Rejoindre le canal gratuit', className
 export function EcranCanal() {
   if (!LIEN_CANAL) return null;
   return (
-    <Ecran className="mt-24 py-16 overflow-hidden" contenu="lg:py-10" fond={<div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#2aabee] to-[#1257c9]" aria-hidden="true"><div className="trame absolute inset-0 opacity-60" /><Avion className="avion absolute -right-10 -bottom-20 w-72 lg:w-[46vw] lg:right-[2vw] lg:top-1/2 lg:-mt-[23vw] text-white/15" /></div>}>
-      <h2 className="titre text-6xl lg:text-[7.5rem]">Suis les cotes<br />boostées en direct</h2>
-      <p className="text-lg lg:text-2xl mt-7 max-w-2xl">Le canal Telegram est ouvert à tous&nbsp;: les cotes boostées y sont publiées dès qu'elles sortent. C'est totalement gratuit, sans inscription sur le site.</p>
-      <div className="mt-10"><BoutonCanal className="bouton !text-2xl !px-9 !py-5" /></div>
-      <p className="text-sm mt-8">Réservé aux plus de 18 ans. Jouer comporte des risques.</p>
+    <Ecran className="mt-14 lg:mt-24 py-12 lg:py-16 overflow-hidden" contenu="lg:py-10" fond={<div className="absolute inset-0 -z-10 bg-gradient-to-br from-[#2aabee] to-[#1257c9]" aria-hidden="true"><div className="trame absolute inset-0 opacity-60" /><Avion className="avion absolute -right-10 -bottom-20 w-72 lg:w-[46vw] lg:right-[2vw] lg:top-1/2 lg:-mt-[23vw] text-white/15" /></div>}>
+      <h2 className="titre text-[clamp(2.4rem,12vw,3.75rem)] lg:text-[7.5rem]">Suis les cotes<br />boostées<br className="sm:hidden" /> en direct</h2>
+      <p className="text-lg lg:text-2xl mt-5 lg:mt-7 max-w-2xl">Le canal Telegram est ouvert à tous&nbsp;: les cotes boostées y sont publiées dès qu'elles sortent. C'est totalement gratuit, sans inscription sur le site.</p>
+      <div className="mt-7 lg:mt-10"><BoutonCanal className="bouton max-lg:w-full max-lg:max-w-sm whitespace-nowrap !text-xl lg:!text-2xl !px-6 lg:!px-9 !py-5" /></div>
+      <p className="text-sm mt-5 lg:mt-8">Réservé aux plus de 18 ans. Jouer comporte des risques.</p>
     </Ecran>
   );
 }
@@ -28,17 +28,17 @@ export function EcranCanal() {
 export default function BandeauCanal() {
   if (!LIEN_CANAL) return null;
   return (
-    <section className="max-w-7xl mx-auto px-4 pt-24">
+    <section className="max-w-7xl mx-auto px-4 pt-14 lg:pt-24">
       <Apparait>
-        <div className="relative overflow-hidden rounded-md bg-gradient-to-br from-[#2aabee] to-[#1257c9] p-7 sm:p-10 lg:p-14 grid lg:grid-cols-[1fr_auto] gap-8 items-center isolate">
+        <div className="relative overflow-hidden rounded-md bg-gradient-to-br from-[#2aabee] to-[#1257c9] p-6 sm:p-10 lg:p-14 grid lg:grid-cols-[1fr_auto] gap-6 lg:gap-8 items-center isolate">
           <div className="trame absolute inset-0 -z-10 opacity-60" aria-hidden="true" />
           <Avion className="avion absolute -z-10 -right-6 -bottom-14 lg:right-[26%] lg:-bottom-20 w-64 lg:w-96 text-white/15" />
           <div>
-            <h2 className="titre text-5xl lg:text-7xl">Suis les cotes boostées en direct</h2>
+            <h2 className="titre text-4xl sm:text-5xl lg:text-7xl">Suis les cotes boostées en direct</h2>
             <p className="text-lg lg:text-xl mt-4 max-w-xl">Le canal Telegram est ouvert à tous&nbsp;: les cotes boostées y sont publiées dès qu'elles sortent. C'est totalement gratuit, sans inscription sur le site.</p>
             <p className="text-sm mt-4">Réservé aux plus de 18 ans. Jouer comporte des risques.</p>
           </div>
-          <BoutonCanal className="bouton !text-2xl !px-9 !py-5" />
+          <BoutonCanal className="bouton whitespace-nowrap !text-xl lg:!text-2xl !px-6 lg:!px-9 !py-5" />
         </div>
       </Apparait>
     </section>

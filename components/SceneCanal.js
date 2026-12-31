@@ -23,11 +23,11 @@ export default function SceneCanal() {
     return () => { o.disconnect(); clearInterval(m); };
   }, []);
   return (
-    <div ref={ref} className="grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-16 items-center">
-      <div className="relative mx-auto w-full max-w-[340px]" aria-hidden="true">
+    <div ref={ref} className="grid lg:grid-cols-[1fr_1.1fr] gap-5 lg:gap-16 items-center">
+      <div className="relative mx-auto w-full max-w-[290px] lg:max-w-[340px]" aria-hidden="true">
         <div className="absolute -inset-10 bg-[radial-gradient(closest-side,rgba(63,116,255,.5),transparent)]" />
-        <div className="relative rounded-[42px] border-[9px] border-[#05081c] bg-[#0e1621] shadow-2xl overflow-hidden h-[590px] ring-1 ring-trait">
-          <div className="bg-[#17212b] pt-7 pb-3 px-4 flex items-center gap-3">
+        <div className="relative rounded-[42px] border-[9px] border-[#05081c] bg-[#0e1621] shadow-2xl overflow-hidden h-[500px] lg:h-[590px] ring-1 ring-trait">
+          <div className="bg-[#17212b] pt-4 lg:pt-7 pb-3 px-4 flex items-center gap-3">
             <span className="w-10 h-10 rounded-full bg-nuit grid place-items-center"><img src="/images/logo_cb_400.png" alt="" className="w-8" /></span>
             <span><b className="block text-[15px] leading-tight">Cotes Boostées</b><span className="text-xs text-[#7f91a4]">canal Telegram</span></span>
           </div>
@@ -51,9 +51,9 @@ export default function SceneCanal() {
           </div>
         </div>
       </div>
-      <ol className="space-y-3">
+      <ol className="space-y-3 max-lg:order-first">
         {ETAPES.map(([Icone, t, d], k) => (
-          <li key={t} className={`flex gap-5 p-5 rounded-md border transition-all duration-500 ${e === k ? 'bg-panneau border-eclair lg:translate-x-3' : 'border-transparent'}`}>
+          <li key={t} className={`flex gap-4 lg:gap-5 p-4 lg:p-5 max-lg:min-h-[8.5rem] rounded-md border transition-all duration-500 ${e === k ? 'bg-panneau border-eclair lg:translate-x-3' : 'border-transparent max-lg:hidden'}`}>
             <span className={`w-14 h-14 shrink-0 grid place-items-center -skew-x-6 transition-colors duration-500 ${e === k ? 'bg-eclair text-nuit' : 'bg-releve text-doux'}`}><Icone className="w-7 h-7" aria-hidden="true" /></span>
             <div><h3 className="titre text-3xl">{t}</h3><p className="text-doux mt-1.5">{d}</p></div>
           </li>

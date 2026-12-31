@@ -8,19 +8,19 @@ export const LOGOS = {
 export default function Bookmaker({ nom }) {
   const logo = LOGOS[nom];
   return (
-    <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
-      {logo && <span className="block w-12 h-7 rounded overflow-hidden shrink-0 border border-white/15" aria-hidden="true"><img src={logo[0]} alt="" loading="lazy" className="w-full h-full object-cover scale-[1.35]" /></span>}
+    <span className="inline-flex items-center gap-2 sm:gap-2.5 whitespace-nowrap">
+      {logo && <span className="block w-10 h-6 sm:w-12 sm:h-7 rounded overflow-hidden shrink-0 border border-white/15" aria-hidden="true"><img src={logo[0]} alt="" loading="lazy" className="w-full h-full object-cover scale-[1.35]" /></span>}
       {nom}
     </span>
   );
 }
 
 // Grande plaque logo
-export function Plaque({ nom, className = '' }) {
+export function Plaque({ nom, className = '', entier }) {
   const logo = LOGOS[nom];
   return (
     <div className={`relative overflow-hidden ${className}`} style={{ background: logo?.[1] || '#1c2560' }}>
-      {logo ? <img src={logo[0]} alt={nom} loading="lazy" className="absolute inset-0 w-full h-full object-cover" /> : <span className="titre text-3xl absolute inset-0 grid place-items-center">{nom}</span>}
+      {logo ? <img src={logo[0]} alt={nom} loading="lazy" className={`absolute inset-0 w-full h-full ${entier ? 'object-contain' : 'object-cover'}`} /> : <span className="titre text-3xl absolute inset-0 grid place-items-center">{nom}</span>}
     </div>
   );
 }

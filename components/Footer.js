@@ -3,7 +3,7 @@ import { BoutonCanal } from './Canal';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-trait bg-nuit mt-20">
+    <footer className="border-t border-trait bg-nuit mt-14 lg:mt-20">
       <div className="max-w-7xl mx-auto px-4 py-10 flex flex-col lg:flex-row gap-8 lg:items-end justify-between">
         <div className="max-w-2xl space-y-3 text-sm text-doux">
           <p className="titre text-2xl text-clair">Cotes-Boostées<span className="text-eclair">.com</span></p>
@@ -14,10 +14,10 @@ export default function Footer() {
           <p>Les résultats passés ne préjugent pas des résultats futurs. Ce site n'est affilié à aucun bookmaker.</p>
         </div>
         <div className="text-sm text-doux space-y-4 lg:text-right">
-          <BoutonCanal />
-          <div className="flex flex-wrap lg:justify-end gap-x-5 gap-y-2">
+          <div className="max-lg:hidden"><BoutonCanal /></div>
+          <div className="flex flex-wrap lg:justify-end gap-x-5 gap-y-1">
             {[['Mentions légales', '/mentions-legales'], ['Confidentialité', '/politique-confidentialite'], ['Admin', '/admin']].map(([n, h]) => (
-              <Link key={h} href={h} className="hover:text-eclair transition-colors">{n}</Link>
+              <Link key={h} href={h} className="hover:text-eclair transition-colors max-lg:py-3">{n}</Link>
             ))}
           </div>
           <p suppressHydrationWarning>© {new Date().getFullYear()} Cotes-Boostées.com</p>

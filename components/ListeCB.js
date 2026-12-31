@@ -48,9 +48,9 @@ export default function ListeCB({ paris }) {
         </div>
         <div><label className="etiquette" htmlFor="book">Bookmaker</label>
           <select id="book" className="champ" value={f.book} onChange={change('book')}><option value="">Tous</option>{books.map(b => <option key={b}>{b}</option>)}</select></div>
-        {!!sports.length && <div className="col-span-2 lg:col-span-1"><label className="etiquette" htmlFor="sport">Sport</label>
+        {!!sports.length && <div><label className="etiquette" htmlFor="sport">Sport</label>
           <select id="sport" className="champ" value={f.sport} onChange={change('sport')}><option value="">Tous</option>{sports.map(s => <option key={s}>{s}</option>)}</select></div>}
-        <div><label className="etiquette" htmlFor="statut">Résultat</label>
+        <div className={sports.length ? 'col-span-2 lg:col-span-1' : ''}><label className="etiquette" htmlFor="statut">Résultat</label>
           <select id="statut" className="champ" value={f.statut} onChange={change('statut')}><option value="">Tous</option>{Object.entries(LIBELLES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select></div>
         <div className="min-w-0"><label className="etiquette" htmlFor="du">Du</label><input id="du" type="date" className="champ" value={f.du} onChange={change('du')} /></div>
         <div className="min-w-0"><label className="etiquette" htmlFor="au">Au</label><input id="au" type="date" className="champ" value={f.au} onChange={change('au')} /></div>
