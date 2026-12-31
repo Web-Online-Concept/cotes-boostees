@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dateParis, ressembleACB, trouverBookmaker, trouverLien, trouverMise } from '../lib/analyse.js';
+import { empreinte, dateParis, ressembleACB, trouverBookmaker, trouverLien, trouverMise } from '../lib/analyse.js';
 import { bilan } from '../lib/calculs.js';
 
 test('bookmaker', () => {
@@ -27,4 +27,12 @@ test('gains', () => {
   const p = (statut, cote, mise = 10) => ({ statut, cote, mise, date: '2027-01-02', numero: 'CB 001', bookmaker: 'Betclic' });
   const b = bilan([p('Gagne', 2.5), p('Perdu', 2), p('Rembourse', 3), p('En Attente', 4), p('Gagne', 2, 15)]);
   assert.equal(b.net, 20); assert.equal(b.mises, 45); assert.equal(b.enCours, 1);
+});
+
+test('doublons des CB sur plusieurs matchs', () => {
+  const a = { bookmaker: 'Winamax', match: 'Premier League', pari: 'Plus de 1,5 but dans chacun des 5 matchs', cote: 2.5 };
+  assert.equal(empreinte(a), empreinte({ ...a }));
+  assert.notEqual(empreinte(a), empreinte({ ...a, pari: 'Arsenal et Chelsea gagnent' }));
+  const b = { bookmaker: 'Winamax', match: 'Lens - Lille', pari: 'Lens gagne', cote: 2 };
+  assert.equal(empreinte(b), empreinte({ ...b, match: 'Lille - Lens', pari: 'Victoire de Lens' }));
 });
